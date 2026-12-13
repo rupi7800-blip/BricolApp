@@ -7,11 +7,13 @@ Stile e architettura ripresi da Rimedia.
 |---|---|
 | `index.html` | interfaccia, viste, ricerca, schede, elenchi, esportazione |
 | `data/lavori.js` | settori e schede di base (33 lavori in 7 settori) |
+| `data/preparazioni.js` | impasti, diluizioni e miscele (dosi e passaggi) collegati alle schede |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | installazione e uso offline |
 
 ## Funzioni
 - Settori: muratura, idraulica, falegnameria, serramenti, elettricità, auto, varie; se ne possono aggiungere altri.
 - Ogni scheda: difficoltà, tempo, attrezzatura, materiale, passaggi, avvertenze.
+- Dove un materiale va preparato (malta, stucco, colla, fughe, pittura, gesso, miscele…) la scheda ha la sezione «Preparazioni» con ingredienti, dosi e passaggi.
 - Aggiunta e modifica di schede tue (vanno nel settore scelto).
 - Attrezzatura e materiali in possesso con spunta e aggiunta; nelle schede compare «Ti mancano N» o «Hai tutto».
 - Copia di sicurezza: esporta/importa in JSON (Altro).
