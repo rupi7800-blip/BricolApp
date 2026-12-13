@@ -1,17 +1,16 @@
 /* BricolApp — database iniziale di settori e lavori.
    Difficoltà: 1 = facile, 2 = media, 3 = impegnativa.
    Gli attrezzi e i materiali usano nomi uniformi, così l'app sa dire cosa ti manca.
-   Le schede sono scritte in forma originale sulla pratica comune del bricolage;
-   per ogni settore ci sono i rimandi alle fonti libere dove approfondire. */
+   Le schede sono scritte in forma originale sulla pratica comune del bricolage. */
 window.BRICOL_SETTORI = [
-  { id: "muratura",     nome: "Muratura",     icona: "🧱", avviso: "Forni, camini, stufe in muratura e barbecue possono richiedere una comunicazione o un'autorizzazione, a seconda dell'opera, delle dimensioni e della zona. Prima di costruire, chiedi all'ufficio tecnico del Comune, meglio per iscritto: le regole cambiano da Comune a Comune.", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "intonaco stucco piastrelle muratura" },
-  { id: "idraulica",    nome: "Idraulica",    icona: "🚰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "idraulica rubinetto sifone" },
-  { id: "falegnameria", nome: "Falegnameria", icona: "🪚", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "falegnameria legno verniciatura" },
-  { id: "serramenti",   nome: "Serramenti",   icona: "🪟", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "serramenti finestre persiane" },
-  { id: "elettricita",  nome: "Elettricità",  icona: "💡", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "impianto elettrico presa interruttore" },
-  { id: "giardino",    nome: "Giardino",    icona: "🌳", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "giardino costruzioni muretto" },
-  { id: "auto",         nome: "Auto",         icona: "🚗", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "manutenzione automobile" },
-  { id: "varie",        nome: "Varie",        icona: "🧰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "bricolage fai da te" }
+  { id: "muratura",     nome: "Muratura",     icona: "🧱", avviso: "Forni, camini, stufe in muratura e barbecue possono richiedere una comunicazione o un'autorizzazione, a seconda dell'opera, delle dimensioni e della zona. Prima di costruire, chiedi all'ufficio tecnico del Comune, meglio per iscritto: le regole cambiano da Comune a Comune." },
+  { id: "idraulica",    nome: "Idraulica",    icona: "🚰" },
+  { id: "falegnameria", nome: "Falegnameria", icona: "🪚" },
+  { id: "serramenti",   nome: "Serramenti",   icona: "🪟" },
+  { id: "elettricita",  nome: "Elettricità",  icona: "💡" },
+  { id: "giardino",    nome: "Giardino",    icona: "🌳" },
+  { id: "auto",         nome: "Auto",         icona: "🚗" },
+  { id: "varie",        nome: "Varie",        icona: "🧰" }
 ];
 
 window.BRICOL_LAVORI = [
