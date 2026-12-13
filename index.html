@@ -69,6 +69,7 @@ a.job h3{font-size:17px;margin-bottom:6px}
 .md h3{font-size:17px;margin:18px 0 6px}.md p{margin:0 0 10px}.md ul{margin:0 0 10px;padding-left:20px}.md li{margin:0 0 4px}
 .md .av{background:var(--ochre-l);border:1px solid #e6d6a8;border-radius:12px;padding:10px 13px;margin:0 0 12px}
 .fonte{color:var(--muted);font-size:13px;margin-top:14px}
+.avv{display:block;font-size:12.5px;color:#7a5a15;background:var(--ochre-l);border-radius:8px;padding:5px 9px;margin-top:5px}
 .pgroup{font-size:15px;margin:22px 0 8px;color:var(--forest)}
 .tw{overflow-x:auto;margin:4px 0 2px}.tw table{border-collapse:collapse;font-size:13px;min-width:560px;width:100%}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw thead th{background:var(--sage-l);color:var(--forest)}.tw tbody th{font-weight:600;background:var(--soft)}
 .prep .pn{margin-top:8px;font-size:13.5px;color:var(--muted)}
@@ -174,7 +175,7 @@ var filtro=0;
 function vistaSettore(id){
   var s=settore(id);if(!s)return nonTrovato();nav("lavori");
   var ls=lavori().filter(function(l){return l.settore===id&&(!filtro||l.diff===filtro)});
-  var h='<a class="back" href="#/">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>';
+  var h='<a class="back" href="#/">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>'+(s.avviso?'<div class="note" style="margin:6px 0 14px">⚠️ '+esc(s.avviso)+'</div>':"");
   h+='<div class="filters">'+[[0,"Tutti"],[1,"Facili"],[2,"Medi"],[3,"Impegnativi"]].map(function(f){return '<button data-f="'+f[0]+'"'+(filtro===f[0]?' class="on"':"")+'>'+f[1]+'</button>'}).join("")+'</div>';
   var gs=allGuide().filter(function(g){return g.settore===id});
   if(gs.length)h+='<h3 class="pgroup" style="margin-top:4px">Guide</h3><div class="list" style="margin-bottom:6px">'+gs.map(guidaRiga).join("")+'</div><h3 class="pgroup">Lavori</h3>';
@@ -198,10 +199,11 @@ function fontiHtml(s){
    '<a href="https://it.wikipedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikipedia</a>'+
    '<a href="https://commons.wikimedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
 }
+function avvMat(tipo,n){var t=tipo==='mat'&&BRICOL_AVVISI_MAT[norm(n)];return t?'<span class="avv">⚠️ '+esc(t)+'</span>':""}
 function listaChecks(tipo,nomi){
   if(!nomi||!nomi.length)return'<p class="sub">Nessuno</p>';
   return '<ul class="items">'+nomi.map(function(n){var on=ho(tipo,n);
-    return '<li><label><input type="checkbox" data-t="'+tipo+'" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+'</span></label></li>'}).join("")+'</ul>';
+    return '<li><label><input type="checkbox" data-t="'+tipo+'" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+avvMat(tipo,n)+'</span></label></li>'}).join("")+'</ul>';
 }
 function allPreps(){
   var a=Object.keys(BRICOL_PREP).map(function(k){var p=BRICOL_PREP[k];p.id=k;return p});
@@ -342,7 +344,7 @@ function vistaInventario(tipo){
   h+='<div class="prog"><i style="width:'+(tot?Math.round(mio/tot*100):0)+'%"></i></div><small class="sub">Ne hai '+mio+' su '+tot+'</small>';
   h+='<ul class="items" style="margin-top:8px">'+nomi.map(function(n){
     var on=ho(tipo,n),mia=extra.some(function(e){return norm(e)===norm(n)});
-    return '<li><label><input type="checkbox" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+'</span></label>'+(mia?'<button class="x" data-del="'+esc(n)+'" aria-label="Elimina '+esc(n)+'">✕</button>':"")+'</li>';
+    return '<li><label><input type="checkbox" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+avvMat(tipo,n)+'</span></label>'+(mia?'<button class="x" data-del="'+esc(n)+'" aria-label="Elimina '+esc(n)+'">✕</button>':"")+'</li>';
   }).join("")+'</ul>';
   app.innerHTML=h;
   function aggiungi(){var v=$("#nuovo").value.trim();if(!v)return;

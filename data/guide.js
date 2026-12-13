@@ -85,6 +85,8 @@ Per fare malta o calcestruzzo il materiale deve essere pulito e senza pezzi di l
 - Restano misure diverse legate alle tradizioni locali
 - I mattoni fatti a mano sono i più belli e i più costosi; esistono mattoni industriali che ne imitano le irregolarità a prezzi molto minori
 
+> Forni, camini, stufe e barbecue richiedono una pratica in Comune: prima di costruirli chiedi all'ufficio tecnico del Comune.
+
 # Materiali refrattari
 Si dicono refrattari i materiali che resistono ad almeno 1000 °C senza rompersi né deformarsi. Servono per forni, barbecue, stufe e camini. Le caratteristiche importanti sono:
 - Volume stabile (poca dilatazione con il caldo)
