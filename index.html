@@ -66,6 +66,7 @@ a.job h3{font-size:17px;margin-bottom:6px}
 .prep .q{color:var(--muted);font-size:13px;margin:0 0 8px}
 .prep b.l{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);margin:10px 0 3px}
 .prep ul,.prep ol{margin:0;padding-left:20px} .prep li{margin:0 0 4px}
+.pgroup{font-size:15px;margin:22px 0 8px;color:var(--forest)}
 .tw{overflow-x:auto;margin:4px 0 2px}.tw table{border-collapse:collapse;font-size:13px;min-width:560px;width:100%}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw thead th{background:var(--sage-l);color:var(--forest)}.tw tbody th{font-weight:600;background:var(--soft)}
 .prep .pn{margin-top:8px;font-size:13.5px;color:var(--muted)}
 .items{list-style:none;padding:0;margin:0}
@@ -118,7 +119,7 @@ var DIFF={1:"Facile",2:"Media",3:"Impegnativa"};
 var S=load();
 function load(){
   var s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  return{settori:s.settori||[],lavori:s.lavori||[],att:s.att||{},mat:s.mat||{},extraAtt:s.extraAtt||[],extraMat:s.extraMat||[],nascosti:s.nascosti||[]};
+  return{settori:s.settori||[],lavori:s.lavori||[],att:s.att||{},mat:s.mat||{},extraAtt:s.extraAtt||[],extraMat:s.extraMat||[],nascosti:s.nascosti||[],prep:s.prep||[]};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Non riesco a salvare: memoria del dispositivo piena o bloccata.")}}
 function settori(){return BRICOL_SETTORI.concat(S.settori)}
@@ -135,8 +136,9 @@ function elenco(tipo){ /* tipo: att | mat → nomi unici */
 function ho(tipo,nome){return !!S[tipo][norm(nome)]}
 
 /* ---------- viste ---------- */
+function setFab(txt,href){var f=$("#fab");if(!txt){f.style.display="none";return}f.style.display="";f.textContent=txt;f.setAttribute("href",href)}
 function nav(sel){
-  var v=[["#/","Settori","lavori"],["#/attrezzi","Attrezzatura","att"],["#/materiali","Materiali","mat"],["#/altro","Altro","altro"]];
+  var v=[["#/","Settori","lavori"],["#/preparazioni","Preparazioni","prep"],["#/attrezzi","Attrezzatura","att"],["#/materiali","Materiali","mat"],["#/altro","Altro","altro"]];
   $("#nav").innerHTML=v.map(function(x){return '<a href="'+x[0]+'"'+(sel===x[2]?' class="on"':"")+'>'+x[1]+'</a>'}).join("");
 }
 function chipsLavoro(l){
@@ -194,15 +196,73 @@ function listaChecks(tipo,nomi){
   return '<ul class="items">'+nomi.map(function(n){var on=ho(tipo,n);
     return '<li><label><input type="checkbox" data-t="'+tipo+'" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+'</span></label></li>'}).join("")+'</ul>';
 }
+function allPreps(){
+  var a=Object.keys(BRICOL_PREP).map(function(k){var p=BRICOL_PREP[k];p.id=k;return p});
+  return a.concat(S.prep);
+}
+function getPrep(id){return allPreps().filter(function(p){return p.id===id})[0]}
+function prepIds(l){return BRICOL_JOBPREP[l.id]||l.prep||[]}
+function prepCard(p,titolo){
+  var li=function(a){return a.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")};
+  return '<div class="card prep">'+(titolo?'<h4>'+esc(p.nome)+'</h4>':"")+(p.quanto?'<p class="q">'+esc(p.quanto)+'</p>':"")+
+    (p.tabella?'<b class="l">Proporzioni in base al lavoro</b><div class="tw"><table><thead><tr>'+p.tabella.intestazione.map(function(x){return'<th>'+esc(x)+'</th>'}).join("")+'</tr></thead><tbody>'+p.tabella.righe.map(function(r){return'<tr>'+r.map(function(c,i){return(i?'<td>':'<th scope="row">')+esc(c)+(i?'</td>':'</th>')}).join("")+'</tr>'}).join("")+'</tbody></table></div>':"")+
+    ((p.ingredienti||[]).length?'<b class="l">Ingredienti</b><ul>'+li(p.ingredienti)+'</ul>':"")+
+    ((p.passi||[]).length?'<b class="l">Come si prepara</b><ol>'+li(p.passi)+'</ol>':"")+
+    (p.nota?'<p class="pn">💡 '+esc(p.nota)+'</p>':"")+'</div>';
+}
 function prepHtml(l){
-  var ks=(BRICOL_JOBPREP[l.id]||[]).filter(function(k){return BRICOL_PREP[k]});
-  if(!ks.length)return"";
-  return '<h3>Preparazioni</h3><p class="sub" style="margin:0 0 4px">Le dosi sono indicative: vale sempre la confezione del prodotto.</p>'+ks.map(function(k){var p=BRICOL_PREP[k];
-    return '<div class="card prep"><h4>'+esc(p.nome)+'</h4><p class="q">'+esc(p.quanto)+'</p>'+
-      (p.tabella?'<b class="l">Proporzioni in base al lavoro</b><div class="tw"><table><thead><tr>'+p.tabella.intestazione.map(function(x){return'<th>'+esc(x)+'</th>'}).join("")+'</tr></thead><tbody>'+p.tabella.righe.map(function(r){return'<tr>'+r.map(function(c,i){return(i?'<td>':'<th scope="row">')+esc(c)+(i?'</td>':'</th>')}).join("")+'</tr>'}).join("")+'</tbody></table></div>':"")+
-      '<b class="l">Ingredienti</b><ul>'+p.ingredienti.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
-      '<b class="l">Come si prepara</b><ol>'+p.passi.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ol>'+
-      (p.nota?'<p class="pn">💡 '+esc(p.nota)+'</p>':"")+'</div>'}).join("");
+  var ps=prepIds(l).map(getPrep).filter(Boolean);
+  if(!ps.length)return"";
+  return '<h3>Preparazioni</h3><p class="sub" style="margin:0 0 4px">Le dosi sono indicative: vale sempre la confezione del prodotto.</p>'+
+    ps.map(function(p){return prepCard(p,true).replace('<h4>','<h4><a href="#/preparazione/'+esc(p.id)+'" style="text-decoration:none;color:inherit">').replace('</h4>','</a></h4>')}).join("");
+}
+function usataIn(pid){return lavori().filter(function(l){return prepIds(l).indexOf(pid)>=0})}
+function vistaPreparazioni(){
+  nav("prep");setFab("＋ Nuova preparazione","#/nuova-prep");
+  var ps=allPreps(),cats=BRICOL_PREPCAT.slice();
+  ps.forEach(function(p){var c=p.cat||"Altro";if(cats.indexOf(c)<0)cats.push(c)});
+  var h='<h1>Preparazioni</h1><p class="sub">Impasti, diluizioni e miscele: dosi e come si fanno. Puoi aggiungere le tue.</p>';
+  cats.forEach(function(c){
+    var l=ps.filter(function(p){return(p.cat||"Altro")===c});if(!l.length)return;
+    h+='<h3 class="pgroup">'+esc(c)+'</h3><div class="list">'+l.map(prepRiga).join("")+'</div>';
+  });
+  app.innerHTML=h;
+}
+function prepRiga(p){
+  var n=usataIn(p.id).length;
+  return '<a class="card job" href="#/preparazione/'+esc(p.id)+'"><h3>'+esc(p.nome)+(isMine(p)?' <span class="chip">mia</span>':'')+'</h3><div class="chips">'+(p.quanto?'<span class="chip">'+esc(p.quanto)+'</span>':'')+(n?'<span class="chip">in '+n+(n===1?' scheda':' schede')+'</span>':'')+'</div></a>';
+}
+function vistaPreparazione(id){
+  var p=getPrep(id);if(!p)return nonTrovato();nav("prep");setFab("＋ Nuova preparazione","#/nuova-prep");
+  var u=usataIn(id);
+  var h='<div class="job-d"><a class="back" href="#/preparazioni">← Preparazioni</a><h2>'+esc(p.nome)+'</h2><div class="chips"><span class="chip">'+esc(p.cat||"Altro")+'</span></div>'+
+    '<p class="sub" style="margin:10px 0 0">Le dosi sono indicative: vale sempre la confezione del prodotto.</p>'+prepCard(p,false);
+  if(u.length)h+='<h3>Usata in</h3><div class="list">'+u.map(schedaLista).join("")+'</div>';
+  h+='<div class="actions"><button class="btn" onclick="window.print()">🖨 Stampa</button>';
+  if(isMine(p))h+='<a class="btn" style="text-decoration:none" href="#/nuova-prep?m='+esc(p.id)+'">✎ Modifica</a><button class="btn d" id="delprep">Elimina</button>';
+  h+='</div></div>';app.innerHTML=h;
+  var d=$("#delprep");if(d)d.onclick=function(){if(confirm("Eliminare questa preparazione?")){S.prep=S.prep.filter(function(x){return x.id!==id});save();location.hash="#/preparazioni"}};
+}
+function vistaFormPrep(query){
+  nav("prep");setFab(null);
+  var q={};query.split("&").forEach(function(x){var a=x.split("=");if(a[0])q[a[0]]=decodeURIComponent(a[1]||"")});
+  var p=q.m?getPrep(q.m):null;if(p&&!isMine(p))p=null;
+  p=p||{nome:"",cat:"",quanto:"",ingredienti:[],passi:[],nota:""};
+  var cats=BRICOL_PREPCAT.slice();allPreps().forEach(function(x){if(x.cat&&cats.indexOf(x.cat)<0)cats.push(x.cat)});
+  var h='<a class="back" href="javascript:history.back()">← Indietro</a><h1>'+(p.id?"Modifica preparazione":"Nuova preparazione")+'</h1><p class="sub">Un impasto, una miscela, una diluizione: scrivi come si fa e verrà salvata qui.</p>'+
+   '<form id="f"><label class="f">Nome</label><input type="text" name="nome" required value="'+esc(p.nome)+'" placeholder="es. Stucco per fughe da bagno">'+
+   '<label class="f">Categoria <span class="hint">(scegli o scrivine una nuova)</span></label><input type="text" name="cat" list="cats" value="'+esc(p.cat||"")+'" placeholder="es. Muratura"><datalist id="cats">'+cats.map(function(c){return'<option value="'+esc(c)+'">'}).join("")+'</datalist>'+
+   '<label class="f">Quantità di esempio <span class="hint">(facoltativo)</span></label><input type="text" name="quanto" value="'+esc(p.quanto||"")+'" placeholder="es. per 5 kg di impasto">'+
+   '<label class="f">Ingredienti e dosi <span class="hint">(uno per riga)</span></label><textarea name="ingredienti" placeholder="1 parte di cemento\n3 parti di sabbia\nacqua q.b.">'+esc((p.ingredienti||[]).join("\n"))+'</textarea>'+
+   '<label class="f">Come si prepara <span class="hint">(un passaggio per riga)</span></label><textarea name="passi" style="min-height:140px">'+esc((p.passi||[]).join("\n"))+'</textarea>'+
+   '<label class="f">Avvertenze / consigli <span class="hint">(facoltativo)</span></label><textarea name="nota" style="min-height:70px">'+esc(p.nota||"")+'</textarea>'+
+   '<div class="actions"><button class="btn p" type="submit">Salva preparazione</button></div></form>';
+  app.innerHTML=h;
+  $("#f").onsubmit=function(e){e.preventDefault();var f=e.target;
+    var o={id:p.id||uid("p"),nome:f.nome.value.trim(),cat:f.cat.value.trim()||"Altro",quanto:f.quanto.value.trim(),ingredienti:uniq(righe(f.ingredienti.value)),passi:righe(f.passi.value),nota:f.nota.value.trim()};
+    var i=S.prep.map(function(x){return x.id}).indexOf(o.id);if(i>=0)S.prep[i]=o;else S.prep.push(o);
+    save();location.hash="#/preparazione/"+o.id;
+  };
 }
 function vistaLavoro(id){
   var l=lavoro(id);if(!l)return nonTrovato();nav("lavori");
@@ -239,7 +299,7 @@ function vistaInventario(tipo){
 }
 function righe(t){return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
 function vistaForm(query){
-  nav("lavori");$("#fab").style.display="none";
+  nav("lavori");setFab(null);
   var p={};query.split("&").forEach(function(x){var a=x.split("=");if(a[0])p[a[0]]=decodeURIComponent(a[1]||"")});
   var l=p.m?lavoro(p.m):null;if(l&&!isMine(l))l=null;
   l=l||{settore:p.s||"varie",titolo:"",diff:1,tempo:"",attrezzi:[],materiali:[],passi:[],note:""};
@@ -252,11 +312,12 @@ function vistaForm(query){
   h+='<label class="f">Materiale <span class="hint">(uno per riga)</span></label><textarea name="materiali">'+esc((l.materiali||[]).join("\n"))+'</textarea>';
   h+='<label class="f">Passaggi <span class="hint">(uno per riga)</span></label><textarea name="passi" style="min-height:140px">'+esc((l.passi||[]).join("\n"))+'</textarea>';
   h+='<label class="f">Avvertenze / consigli <span class="hint">(facoltativo)</span></label><textarea name="note" style="min-height:70px">'+esc(l.note||"")+'</textarea>';
+  h+='<label class="f">Preparazioni collegate <span class="hint">(facoltativo)</span></label><div class="card" style="max-height:200px;overflow:auto;padding:6px 12px"><ul class="items">'+allPreps().map(function(x){return'<li><label><input type="checkbox" name="prep" value="'+esc(x.id)+'"'+(prepIds(l).indexOf(x.id)>=0?" checked":"")+'><span>'+esc(x.nome)+'</span></label></li>'}).join("")+'</ul></div>';
   h+='<div class="actions"><button class="btn p" type="submit">Salva scheda</button></div></form>';
   app.innerHTML=h;
   $("#f").onsubmit=function(e){e.preventDefault();var f=e.target;
     var o={id:l.id||uid("l"),settore:f.settore.value,titolo:f.titolo.value.trim(),diff:+f.diff.value,tempo:f.tempo.value.trim(),
-      attrezzi:uniq(righe(f.attrezzi.value)),materiali:uniq(righe(f.materiali.value)),passi:righe(f.passi.value),note:f.note.value.trim()};
+      attrezzi:uniq(righe(f.attrezzi.value)),materiali:uniq(righe(f.materiali.value)),passi:righe(f.passi.value),note:f.note.value.trim(),prep:[].slice.call(f.querySelectorAll('input[name=prep]:checked')).map(function(c){return c.value})};
     var i=S.lavori.map(function(x){return x.id}).indexOf(o.id);if(i>=0)S.lavori[i]=o;else S.lavori.push(o);
     save();location.hash="#/lavoro/"+o.id;
   };
@@ -265,7 +326,7 @@ function vistaAltro(){
   nav("altro");
   var mie=S.lavori.length;
   app.innerHTML='<h1>Altro</h1><p class="sub">Le tue schede, i settori e gli elenchi sono salvati in questo dispositivo.</p>'+
-   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori tuoi. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
+   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori e '+S.prep.length+' preparazioni tue. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
    '<div class="actions"><button class="btn p" id="exp">⬇ Esporta</button><label class="btn" style="cursor:pointer">⬆ Importa<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Installa l\'app</h3><p class="sub" style="margin:6px 0 0">Su telefono: menu del browser → «Aggiungi a schermata Home» (o «Installa app»). Dopo la prima apertura funziona anche senza rete.</p><div class="actions"><button class="btn" id="inst" hidden>Installa BricolApp</button></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Informazioni</h3><p class="sub" style="margin:6px 0 0">Le schede di base sono scritte in forma originale sulla pratica comune del bricolage, con rimandi a Wikibooks, Wikipedia e Wikimedia Commons per approfondire. Per impianto elettrico, gas e struttura, nel dubbio chiama un professionista.</p></div>';
@@ -284,19 +345,26 @@ function vistaAltro(){
 function vistaCerca(t){
   nav("");var q=norm(t);
   var ls=lavori().filter(function(l){return norm([l.titolo,(l.attrezzi||[]).join(" "),(l.materiali||[]).join(" "),(l.passi||[]).join(" ")].join(" ")).indexOf(q)>=0});
-  app.innerHTML='<h1>Risultati</h1><p class="sub">«'+esc(t)+'» — '+ls.length+' '+(ls.length===1?"scheda":"schede")+'</p><div class="list">'+(ls.length?ls.map(schedaLista).join(""):'<div class="empty">Nessun risultato.</div>')+'</div>';
+  var ps=allPreps().filter(function(x){return norm([x.nome,x.cat||"",(x.ingredienti||[]).join(" "),(x.passi||[]).join(" ")].join(" ")).indexOf(q)>=0});
+  app.innerHTML='<h1>Risultati</h1><p class="sub">«'+esc(t)+'» — '+ls.length+' '+(ls.length===1?"scheda":"schede")+', '+ps.length+' '+(ps.length===1?"preparazione":"preparazioni")+'</p>'+
+    (ls.length?'<div class="list">'+ls.map(schedaLista).join("")+'</div>':"")+
+    (ps.length?'<h3 class="pgroup">Preparazioni</h3><div class="list">'+ps.map(prepRiga).join("")+'</div>':"")+
+    (!ls.length&&!ps.length?'<div class="empty">Nessun risultato.</div>':"");
 }
 function nonTrovato(){nav("");app.innerHTML='<div class="empty">Pagina non trovata. <a href="#/">Torna ai settori</a></div>'}
 
 /* ---------- router ---------- */
 function route(){
-  $("#fab").style.display="";
+  setFab("＋ Nuova scheda","#/nuovo");
   var h=location.hash.replace(/^#/,"")||"/",qs="";
   if(h.indexOf("?")>=0){qs=h.split("?")[1];h=h.split("?")[0]}
   var p=h.split("/").filter(Boolean);
   if(!p.length)vistaSettori();
   else if(p[0]==="settore")vistaSettore(p[1]);
   else if(p[0]==="lavoro")vistaLavoro(p[1]);
+  else if(p[0]==="preparazioni")vistaPreparazioni();
+  else if(p[0]==="preparazione")vistaPreparazione(p[1]);
+  else if(p[0]==="nuova-prep")vistaFormPrep(qs);
   else if(p[0]==="attrezzi")vistaInventario("att");
   else if(p[0]==="materiali")vistaInventario("mat");
   else if(p[0]==="nuovo")vistaForm(qs);

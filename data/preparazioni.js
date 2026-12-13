@@ -105,3 +105,145 @@ window.BRICOL_JOBPREP = {
   "se-4": ["stuccolegno"],
   "au-1": ["refrigerante"]
 };
+
+/* ---------- altre preparazioni ---------- */
+Object.assign(window.BRICOL_PREP, {
+  boiacca: {
+    nome: "Boiacca di cemento (aggancio e sigillature)",
+    quanto: "Esempio: 2 kg di cemento",
+    ingredienti: ["2 kg di cemento", "circa 1 L di acqua pulita (rapporto acqua/cemento 0,5)", "Per sigillature fini: aggiungi sabbia finissima, 1 parte ogni 1 di cemento"],
+    passi: ["Versa l'acqua nel secchio e aggiungi il cemento poco alla volta.", "Mescola fino a una crema fluida, senza grumi.", "Bagna il supporto prima di stendere, con pennello o spazzola.", "Usala entro 30 minuti."],
+    nota: "Serve come ponte di aggancio su muri lisci o per sigillare giunti. Guanti e occhiali: il cemento è caustico."
+  },
+  calcestruzzo: {
+    nome: "Calcestruzzo fatto in cantiere (piccoli getti)",
+    quanto: "Esempio: piccolo getto di basi e cordoli leggeri",
+    ingredienti: ["1 parte di cemento", "2 parti di sabbia", "3 parti di ghiaia (3–15 mm)", "Acqua: circa 0,5 L per kg di cemento, meno se gli inerti sono umidi"],
+    passi: ["Misura le parti con lo stesso secchio.", "Mescola a secco cemento, sabbia e ghiaia in un mastello o su un telo.", "Forma un cratere e versa metà dell'acqua; aggiungila poco alla volta.", "Rimescola fino a un impasto omogeneo, plastico e senza acqua che affiora.", "Getta e costipa con un'asta per togliere le bolle d'aria."],
+    nota: "Per strutture portanti serve un tecnico. Mantieni umido il getto per 2–3 giorni se fa caldo."
+  },
+  latte: {
+    nome: "Latte di calce (tinteggio a calce)",
+    quanto: "Esempio: circa 5 L",
+    ingredienti: ["1 kg di calce idrata in polvere", "2–3 L di acqua pulita", "Facoltativo: pigmenti per calce, fino al 5 %"],
+    passi: ["Versa la calce nell'acqua (mai il contrario) mescolando.", "Lascia riposare qualche ora, meglio una notte.", "Mescola e diluisci fino alla consistenza di latte intero.", "Applica a più mani leggere con pennellessa, su muro umido."],
+    nota: "La calce è molto caustica: guanti, occhiali e mascherina. Si asciuga più chiara di quanto sembri."
+  },
+  fissativo: {
+    nome: "Fissativo diluito (primer per muri)",
+    quanto: "Esempio: 1 L di fissativo concentrato",
+    ingredienti: ["Fissativo all'acqua concentrato", "Acqua pulita: da 1 a 3 parti per ogni parte di fissativo, secondo l'etichetta"],
+    passi: ["Leggi sull'etichetta la diluizione: su muri molto assorbenti serve più acqua.", "Mescola in un contenitore pulito.", "Stendi a rullo o pennello in una mano uniforme.", "Attendi 4–12 ore prima di pitturare."],
+    nota: "Il fissativo consolida il fondo e riduce l'assorbimento. Non applicarlo troppo carico: crea pellicola."
+  },
+  cera: {
+    nome: "Cera per mobili fai da te",
+    quanto: "Esempio: un barattolo piccolo",
+    ingredienti: ["1 parte di cera d'api in scaglie (in peso)", "3 parti di olio di lino cotto o di oliva (in peso)"],
+    passi: ["Sciogli la cera a bagnomaria.", "Togli dal fuoco e aggiungi l'olio mescolando.", "Versa in un barattolo e lascia rapprendere.", "Stendi uno strato sottile con un panno, lascia 15 minuti e lucida."],
+    nota: "L'olio di lino cotto può autoriscaldarsi: stendi i panni unti ad asciugare, non appallottolarli."
+  },
+  gommalacca: {
+    nome: "Gommalacca in scaglie (vernice a tampone)",
+    quanto: "Esempio: 0,5 L",
+    ingredienti: ["50–75 g di scaglie di gommalacca", "0,5 L di alcol etilico denaturato (circa 100–150 g di scaglie per L)"],
+    passi: ["Metti le scaglie in un barattolo di vetro e copri con l'alcol.", "Chiudi e agita ogni tanto per 12–24 ore fino a scioglimento.", "Filtra con una calza se serve.", "Stendi a mani sottili e leggere, carteggiando con carta fine tra una e l'altra."],
+    nota: "L'alcol è infiammabile e i vapori fanno male: lavora all'aperto, lontano da fiamme."
+  },
+  colla_farina: {
+    nome: "Colla di farina (carta e cartapesta)",
+    quanto: "Esempio: una ciotola",
+    ingredienti: ["1 parte di farina", "5 parti di acqua"],
+    passi: ["Stempera la farina in un po' d'acqua fredda.", "Porta il resto dell'acqua a ebollizione e versa la miscela mescolando.", "Cuoci 2–3 minuti finché si addensa.", "Lascia raffreddare prima di usare."],
+    nota: "Si conserva 2–3 giorni in frigo. Non è adatta a esterni o ad ambienti umidi."
+  },
+  epossidica: {
+    nome: "Resina epossidica bicomponente",
+    quanto: "Piccole quantità per volta",
+    ingredienti: ["Resina (componente A)", "Indurente (componente B)", "Rapporto di miscela: quello dell'etichetta (spesso 1:1 in volume, ma ne esistono altri)"],
+    passi: ["Indossa guanti e occhiali e proteggi il piano.", "Dosa i due componenti con precisione, con due contenitori graduati.", "Mescola 2–3 minuti, raschiando bordi e fondo.", "Applica entro il tempo di lavorabilità indicato e lascia indurire il tempo scritto."],
+    nota: "Un dosaggio sbagliato lascia la resina appiccicosa per sempre. Lavora in ambiente arieggiato."
+  },
+  sapone: {
+    nome: "Acqua e sapone per trovare perdite",
+    quanto: "Un flacone spray",
+    ingredienti: ["1 parte di sapone liquido per piatti", "4 parti di acqua"],
+    passi: ["Mescola piano senza fare troppa schiuma.", "Spruzza su raccordi e giunzioni dell'impianto in pressione.", "Cerca bolle che crescono: segnano la perdita."],
+    nota: "Per l'impianto del gas in caso di dubbio chiudi il gas, apri le finestre e chiama il gestore o un tecnico."
+  },
+  antimuffa: {
+    nome: "Soluzione antimuffa",
+    quanto: "Esempio: 1 L",
+    ingredienti: ["1 parte di candeggina o ipoclorito di sodio", "4 parti di acqua"],
+    passi: ["Apri le finestre e indossa guanti, occhiali e mascherina.", "Mescola la soluzione in un flacone spray.", "Spruzza sulla muffa e lascia agire 15–20 minuti.", "Strofina con spugna, risciacqua con acqua pulita e lascia asciugare bene."],
+    nota: "Non mescolare mai con ammoniaca, aceto o altri detergenti: si formano gas tossici. Elimina anche la causa dell'umidità."
+  },
+  sgrassante: {
+    nome: "Sgrassante universale",
+    quanto: "Esempio: 1 L",
+    ingredienti: ["1 L di acqua tiepida", "2 cucchiai di sapone liquido per piatti", "1 cucchiaio di bicarbonato"],
+    passi: ["Versa l'acqua in un flacone spray.", "Aggiungi sapone e bicarbonato.", "Agita piano fino a scioglimento.", "Spruzza, lascia agire qualche minuto e passa con panno umido."],
+    nota: "Prova su un angolo nascosto prima di usarlo su superfici delicate."
+  },
+  ruggine: {
+    nome: "Bagno per togliere la ruggine",
+    quanto: "Per piccoli pezzi",
+    ingredienti: ["Aceto bianco a sufficienza per coprire il pezzo", "In alternativa: succo di limone e sale grosso"],
+    passi: ["Pulisci il pezzo dallo sporco.", "Immergilo nell'aceto per 6–24 ore.", "Spazzola con spazzola metallica o lana d'acciaio.", "Risciacqua, asciuga subito e proteggi con olio o vernice."],
+    nota: "Dopo il bagno il metallo si riossida in fretta: asciuga e tratta subito."
+  },
+  vetri: {
+    nome: "Detergente per vetri",
+    quanto: "Esempio: 0,5 L",
+    ingredienti: ["250 ml di acqua", "250 ml di aceto bianco", "1 goccia di sapone liquido"],
+    passi: ["Versa tutto in un flacone spray.", "Agita piano.", "Spruzza, passa con panno e asciuga con carta o pelle."],
+    nota: "Non usare su marmi, pietre naturali o specchi con bordi non sigillati."
+  },
+  lavavetri: {
+    nome: "Liquido lavavetri auto invernale",
+    quanto: "Esempio: 1 L",
+    ingredienti: ["800 ml di acqua demineralizzata", "200 ml di alcol isopropilico", "1 goccia di sapone liquido"],
+    passi: ["Mescola in un contenitore pulito.", "Versa nella vaschetta del lavavetri.", "Protegge fino a circa −8 °C: con più freddo aumenta l'alcol o usa un prodotto pronto."],
+    nota: "Non usare antigelo del motore nel lavavetri."
+  },
+  terriccio: {
+    nome: "Terriccio per vasi fai da te",
+    quanto: "Per un sacco da circa 20 L",
+    ingredienti: ["2 parti di terra da giardino setacciata", "1 parte di compost maturo", "1 parte di torba o fibra di cocco", "1 parte di sabbia o perlite per il drenaggio"],
+    passi: ["Misura le parti con lo stesso secchio.", "Mescola su un telo.", "Inumidisci appena e lascia riposare qualche giorno prima dell'uso."],
+    nota: "Per piante da fiore o agrumi si adatta il rapporto: più sabbia per cactus, più compost per ortaggi."
+  },
+  afidi: {
+    nome: "Trattamento anti-afidi (sapone molle)",
+    quanto: "Esempio: 1 L",
+    ingredienti: ["1 L di acqua", "1 cucchiaio di sapone molle potassico", "Facoltativo: 1 cucchiaino di olio di semi"],
+    passi: ["Sciogli il sapone in acqua tiepida.", "Versa in uno spruzzino.", "Spruzza sugli afidi nelle ore fresche, anche sotto le foglie.", "Ripeti dopo 5–7 giorni."],
+    nota: "Evita le ore calde e prova su una foglia prima di trattare tutta la pianta."
+  },
+  due_tempi: {
+    nome: "Miscela per motori a due tempi",
+    quanto: "Esempio: 5 L di benzina",
+    ingredienti: ["Benzina verde", "Olio per motori a 2 tempi", "Percentuale: 2 % (50:1) = 20 ml per litro; 4 % (25:1) = 40 ml per litro"],
+    passi: ["Leggi nel libretto la percentuale richiesta dal motore.", "Versa prima l'olio in una tanica omologata, poi la benzina.", "Agita bene e scrivi data e percentuale sulla tanica."],
+    nota: "Consuma la miscela entro 30 giorni. Fai il rifornimento a motore spento e freddo, lontano da fiamme."
+  }
+});
+(function(){
+  var C = {
+    malta:"Muratura", maltanp:"Muratura", stucco:"Muratura", colla:"Muratura", fuga:"Muratura", gesso:"Muratura", boiacca:"Muratura", calcestruzzo:"Muratura",
+    pittura:"Pitture e vernici", latte:"Pitture e vernici", fissativo:"Pitture e vernici",
+    stuccolegno:"Legno", cera:"Legno", gommalacca:"Legno",
+    colla_farina:"Colle e resine", epossidica:"Colle e resine",
+    bicarbonato:"Idraulica e pulizia", calcare:"Idraulica e pulizia", sapone:"Idraulica e pulizia", antimuffa:"Idraulica e pulizia", sgrassante:"Idraulica e pulizia", ruggine:"Idraulica e pulizia", vetri:"Idraulica e pulizia",
+    refrigerante:"Auto", lavavetri:"Auto",
+    terriccio:"Giardino e attrezzi", afidi:"Giardino e attrezzi", due_tempi:"Giardino e attrezzi"
+  };
+  Object.keys(C).forEach(function(k){ window.BRICOL_PREP[k].cat = C[k]; });
+  window.BRICOL_PREPCAT = ["Muratura","Pitture e vernici","Legno","Colle e resine","Idraulica e pulizia","Auto","Giardino e attrezzi"];
+  var J = window.BRICOL_JOBPREP;
+  J["mu-2"] = ["malta","maltanp","fissativo"];
+  J["mu-4"] = ["pittura","fissativo","antimuffa"];
+  J["fa-1"] = ["stuccolegno","cera"];
+  J["va-4"] = ["ruggine"];
+  J["au-1"] = ["refrigerante","lavavetri"];
+})();
