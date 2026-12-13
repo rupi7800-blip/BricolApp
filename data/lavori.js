@@ -9,6 +9,7 @@ window.BRICOL_SETTORI = [
   { id: "falegnameria", nome: "Falegnameria", icona: "🪚", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "falegnameria legno verniciatura" },
   { id: "serramenti",   nome: "Serramenti",   icona: "🪟", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "serramenti finestre persiane" },
   { id: "elettricita",  nome: "Elettricità",  icona: "💡", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "impianto elettrico presa interruttore" },
+  { id: "giardino",    nome: "Giardino",    icona: "🌳", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "giardino costruzioni muretto" },
   { id: "auto",         nome: "Auto",         icona: "🚗", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "manutenzione automobile" },
   { id: "varie",        nome: "Varie",        icona: "🧰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "bricolage fai da te" }
 ];

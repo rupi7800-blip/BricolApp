@@ -66,6 +66,9 @@ a.job h3{font-size:17px;margin-bottom:6px}
 .prep .q{color:var(--muted);font-size:13px;margin:0 0 8px}
 .prep b.l{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);margin:10px 0 3px}
 .prep ul,.prep ol{margin:0;padding-left:20px} .prep li{margin:0 0 4px}
+.md h3{font-size:17px;margin:18px 0 6px}.md p{margin:0 0 10px}.md ul{margin:0 0 10px;padding-left:20px}.md li{margin:0 0 4px}
+.md .av{background:var(--ochre-l);border:1px solid #e6d6a8;border-radius:12px;padding:10px 13px;margin:0 0 12px}
+.fonte{color:var(--muted);font-size:13px;margin-top:14px}
 .pgroup{font-size:15px;margin:22px 0 8px;color:var(--forest)}
 .tw{overflow-x:auto;margin:4px 0 2px}.tw table{border-collapse:collapse;font-size:13px;min-width:560px;width:100%}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tw thead th{background:var(--sage-l);color:var(--forest)}.tw tbody th{font-weight:600;background:var(--soft)}
 .prep .pn{margin-top:8px;font-size:13.5px;color:var(--muted)}
@@ -104,6 +107,7 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 <a class="fab" href="#/nuovo" id="fab">＋ Nuova scheda</a>
 <script src="data/lavori.js"></script>
 <script src="data/preparazioni.js"></script>
+<script src="data/guide.js"></script>
 <script>
 (function(){
 "use strict";
@@ -119,7 +123,7 @@ var DIFF={1:"Facile",2:"Media",3:"Impegnativa"};
 var S=load();
 function load(){
   var s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-  return{settori:s.settori||[],lavori:s.lavori||[],att:s.att||{},mat:s.mat||{},extraAtt:s.extraAtt||[],extraMat:s.extraMat||[],nascosti:s.nascosti||[],prep:s.prep||[]};
+  return{settori:s.settori||[],lavori:s.lavori||[],att:s.att||{},mat:s.mat||{},extraAtt:s.extraAtt||[],extraMat:s.extraMat||[],nascosti:s.nascosti||[],prep:s.prep||[],guide:s.guide||[]};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Non riesco a salvare: memoria del dispositivo piena o bloccata.")}}
 function settori(){return BRICOL_SETTORI.concat(S.settori)}
@@ -171,8 +175,10 @@ function vistaSettore(id){
   var ls=lavori().filter(function(l){return l.settore===id&&(!filtro||l.diff===filtro)});
   var h='<a class="back" href="#/">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>';
   h+='<div class="filters">'+[[0,"Tutti"],[1,"Facili"],[2,"Medi"],[3,"Impegnativi"]].map(function(f){return '<button data-f="'+f[0]+'"'+(filtro===f[0]?' class="on"':"")+'>'+f[1]+'</button>'}).join("")+'</div>';
+  var gs=allGuide().filter(function(g){return g.settore===id});
+  if(gs.length)h+='<h3 class="pgroup" style="margin-top:4px">Guide</h3><div class="list" style="margin-bottom:6px">'+gs.map(guidaRiga).join("")+'</div><h3 class="pgroup">Lavori</h3>';
   h+='<div class="list">'+(ls.length?ls.map(schedaLista).join(""):'<div class="empty">Nessuna scheda qui. Se sai fare questo lavoro, aggiungila tu!</div>')+'</div>';
-  h+='<div class="actions"><a class="btn p" href="#/nuovo?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi un lavoro</a>';
+  h+='<div class="actions"><a class="btn p" href="#/nuovo?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi un lavoro</a><a class="btn" href="#/nuova-guida?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi una guida</a>';
   if(isMine(s))h+='<button class="btn d" id="delsec">Elimina settore</button>';
   h+='</div>'+fontiHtml(s);
   app.innerHTML=h;
@@ -215,6 +221,53 @@ function prepHtml(l){
   if(!ps.length)return"";
   return '<h3>Preparazioni</h3><p class="sub" style="margin:0 0 4px">Le dosi sono indicative: vale sempre la confezione del prodotto.</p>'+
     ps.map(function(p){return prepCard(p,true).replace('<h4>','<h4><a href="#/preparazione/'+esc(p.id)+'" style="text-decoration:none;color:inherit">').replace('</h4>','</a></h4>')}).join("");
+}
+function allGuide(){return BRICOL_GUIDE.concat(S.guide)}
+function getGuida(id){return allGuide().filter(function(g){return g.id===id})[0]}
+function mdLite(t){
+  var out="",ul=false,par=[];
+  function flushP(){if(par.length){out+='<p>'+par.join("<br>")+'</p>';par=[]}}
+  function closeUl(){if(ul){out+='</ul>';ul=false}}
+  String(t||"").split("\n").forEach(function(r){
+    var l=r.trim(),m;
+    if(!l){flushP();closeUl();return}
+    if((m=/^#\s+(.*)/.exec(l))){flushP();closeUl();out+='<h3>'+esc(m[1])+'</h3>';return}
+    if((m=/^-\s+(.*)/.exec(l))){flushP();if(!ul){out+='<ul>';ul=true}out+='<li>'+esc(m[1])+'</li>';return}
+    if((m=/^>\s*(.*)/.exec(l))){flushP();closeUl();out+='<div class="av">⚠️ '+esc(m[1])+'</div>';return}
+    closeUl();par.push(esc(l));
+  });
+  flushP();closeUl();return out;
+}
+function guidaRiga(g){
+  return '<a class="card job" href="#/guida/'+esc(g.id)+'"><h3>'+esc(g.titolo)+(isMine(g)?' <span class="chip">mia</span>':'')+'</h3></a>';
+}
+function vistaGuida(id){
+  var g=getGuida(id);if(!g)return nonTrovato();nav("lavori");
+  var s=settore(g.settore)||{nome:"Settori"};
+  var h='<div class="job-d"><a class="back" href="#/settore/'+esc(g.settore)+'">← '+esc(s.nome)+'</a><h2>'+esc(g.titolo)+'</h2><div class="chips"><span class="chip">Guida</span></div><div class="md" style="margin-top:12px">'+mdLite(g.testo)+'</div>'+
+    (g.fonte?'<p class="fonte">Fonte: '+esc(g.fonte)+'</p>':"")+
+    '<div class="actions"><button class="btn" onclick="window.print()">🖨 Stampa</button>';
+  if(isMine(g))h+='<a class="btn" style="text-decoration:none" href="#/nuova-guida?m='+esc(g.id)+'">✎ Modifica</a><button class="btn d" id="delguida">Elimina</button>';
+  h+='</div></div>';app.innerHTML=h;
+  var d=$("#delguida");if(d)d.onclick=function(){if(confirm("Eliminare questa guida?")){S.guide=S.guide.filter(function(x){return x.id!==id});save();location.hash="#/settore/"+g.settore}};
+}
+function vistaFormGuida(query){
+  nav("lavori");setFab(null);
+  var q={};query.split("&").forEach(function(x){var a=x.split("=");if(a[0])q[a[0]]=decodeURIComponent(a[1]||"")});
+  var g=q.m?getGuida(q.m):null;if(g&&!isMine(g))g=null;
+  g=g||{settore:q.s||"varie",titolo:"",testo:"",fonte:""};
+  var h='<a class="back" href="javascript:history.back()">← Indietro</a><h1>'+(g.id?"Modifica guida":"Nuova guida")+'</h1><p class="sub">Una pagina di nozioni: materiali, attrezzi, regole, consigli. Andrà nel settore scelto.</p>'+
+   '<form id="f"><label class="f">Titolo</label><input type="text" name="titolo" required value="'+esc(g.titolo)+'" placeholder="es. Le essenze del legno">'+
+   '<label class="f">Settore</label><select name="settore">'+settori().map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===g.settore?" selected":"")+'>'+esc(s.nome)+'</option>'}).join("")+'</select>'+
+   '<label class="f">Testo <span class="hint">Per un sottotitolo inizia la riga con «# », per un elenco con «- », per un avviso con «&gt; ». Una riga vuota separa i paragrafi.</span></label><textarea name="testo" style="min-height:260px" required>'+esc(g.testo)+'</textarea>'+
+   '<label class="f">Fonte <span class="hint">(facoltativo: libro, pagine, sito)</span></label><input type="text" name="fonte" value="'+esc(g.fonte||"")+'">'+
+   '<div class="actions"><button class="btn p" type="submit">Salva guida</button></div></form>';
+  app.innerHTML=h;
+  $("#f").onsubmit=function(e){e.preventDefault();var f=e.target;
+    var o={id:g.id||uid("g"),settore:f.settore.value,titolo:f.titolo.value.trim(),testo:f.testo.value.trim(),fonte:f.fonte.value.trim()};
+    var i=S.guide.map(function(x){return x.id}).indexOf(o.id);if(i>=0)S.guide[i]=o;else S.guide.push(o);
+    save();location.hash="#/guida/"+o.id;
+  };
 }
 function usataIn(pid){return lavori().filter(function(l){return prepIds(l).indexOf(pid)>=0})}
 function vistaPreparazioni(){
@@ -326,7 +379,7 @@ function vistaAltro(){
   nav("altro");
   var mie=S.lavori.length;
   app.innerHTML='<h1>Altro</h1><p class="sub">Le tue schede, i settori e gli elenchi sono salvati in questo dispositivo.</p>'+
-   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori e '+S.prep.length+' preparazioni tue. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
+   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori e '+S.prep.length+' preparazioni e '+S.guide.length+' guide tue. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
    '<div class="actions"><button class="btn p" id="exp">⬇ Esporta</button><label class="btn" style="cursor:pointer">⬆ Importa<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Installa l\'app</h3><p class="sub" style="margin:6px 0 0">Su telefono: menu del browser → «Aggiungi a schermata Home» (o «Installa app»). Dopo la prima apertura funziona anche senza rete.</p><div class="actions"><button class="btn" id="inst" hidden>Installa BricolApp</button></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Informazioni</h3><p class="sub" style="margin:6px 0 0">Le schede di base sono scritte in forma originale sulla pratica comune del bricolage, con rimandi a Wikibooks, Wikipedia e Wikimedia Commons per approfondire. Per impianto elettrico, gas e struttura, nel dubbio chiama un professionista.</p></div>';
@@ -345,11 +398,13 @@ function vistaAltro(){
 function vistaCerca(t){
   nav("");var q=norm(t);
   var ls=lavori().filter(function(l){return norm([l.titolo,(l.attrezzi||[]).join(" "),(l.materiali||[]).join(" "),(l.passi||[]).join(" ")].join(" ")).indexOf(q)>=0});
+  var gl=allGuide().filter(function(g){return norm(g.titolo+" "+g.testo).indexOf(q)>=0});
   var ps=allPreps().filter(function(x){return norm([x.nome,x.cat||"",(x.ingredienti||[]).join(" "),(x.passi||[]).join(" ")].join(" ")).indexOf(q)>=0});
-  app.innerHTML='<h1>Risultati</h1><p class="sub">«'+esc(t)+'» — '+ls.length+' '+(ls.length===1?"scheda":"schede")+', '+ps.length+' '+(ps.length===1?"preparazione":"preparazioni")+'</p>'+
+  app.innerHTML='<h1>Risultati</h1><p class="sub">«'+esc(t)+'» — '+ls.length+' '+(ls.length===1?"scheda":"schede")+', '+ps.length+' '+(ps.length===1?"preparazione":"preparazioni")+', '+gl.length+' '+(gl.length===1?"guida":"guide")+'</p>'+
     (ls.length?'<div class="list">'+ls.map(schedaLista).join("")+'</div>':"")+
+    (gl.length?'<h3 class="pgroup">Guide</h3><div class="list">'+gl.map(guidaRiga).join("")+'</div>':"")+
     (ps.length?'<h3 class="pgroup">Preparazioni</h3><div class="list">'+ps.map(prepRiga).join("")+'</div>':"")+
-    (!ls.length&&!ps.length?'<div class="empty">Nessun risultato.</div>':"");
+    (!ls.length&&!ps.length&&!gl.length?'<div class="empty">Nessun risultato.</div>':"");
 }
 function nonTrovato(){nav("");app.innerHTML='<div class="empty">Pagina non trovata. <a href="#/">Torna ai settori</a></div>'}
 
@@ -365,6 +420,8 @@ function route(){
   else if(p[0]==="preparazioni")vistaPreparazioni();
   else if(p[0]==="preparazione")vistaPreparazione(p[1]);
   else if(p[0]==="nuova-prep")vistaFormPrep(qs);
+  else if(p[0]==="guida")vistaGuida(p[1]);
+  else if(p[0]==="nuova-guida")vistaFormGuida(qs);
   else if(p[0]==="attrezzi")vistaInventario("att");
   else if(p[0]==="materiali")vistaInventario("mat");
   else if(p[0]==="nuovo")vistaForm(qs);
