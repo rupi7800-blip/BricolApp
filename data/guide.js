@@ -3,7 +3,7 @@
    Nel testo:  "# Titolo" = sottotitolo · "- voce" = elenco · "> testo" = riquadro avvertenza · riga vuota = nuovo paragrafo. */
 window.BRICOL_GUIDE = [
 { id: "mu-g1", settore: "muratura", titolo: "Normativa: quando serve il Comune",
-  testo: `Informazioni verificate a dicembre 2026. Le regole cambiano nel tempo e da Comune a Comune: prima di costruire chiedi sempre all'ufficio tecnico del Comune.
+  testo: `Informazioni di carattere generale, valide in tutta Italia e verificate a dicembre 2026. Le regole cambiano nel tempo e da Comune a Comune: prima di costruire rivolgiti sempre all'ufficio tecnico del proprio Comune.
 
 # I regimi edilizi
 In Italia ogni lavoro rientra in uno di questi regimi:
@@ -15,7 +15,7 @@ In Italia ogni lavoro rientra in uno di questi regimi:
 Il regime dipende dall'opera, dalle dimensioni, dalla zona e dagli eventuali vincoli paesaggistici o storici.
 
 # Barbecue
-Un barbecue in muratura di piccole dimensioni, in giardino e senza scopo di lucro, è di norma considerato elemento di arredo e rientra nell'edilizia libera, come fontane, muretti, fioriere e panche. Se è grande, ha una canna fumaria importante o si trova in zona vincolata o vicino ai confini, chiedi al Comune.
+Un barbecue in muratura di piccole dimensioni, in giardino e senza scopo di lucro, è di norma considerato elemento di arredo e rientra nell'edilizia libera, come fontane, muretti, fioriere e panche. Se è grande, ha una canna fumaria importante o si trova in zona vincolata o vicino ai confini, rivolgiti all'ufficio tecnico del proprio Comune.
 
 # Forni a legna
 Il caso è meno chiaro. Un piccolo forno da giardino può essere trattato come arredo, mentre una struttura fissa e voluminosa può richiedere CILA, SCIA o permesso di costruire. Non esiste una risposta unica: chiedi una conferma scritta all'ufficio tecnico.
@@ -29,14 +29,14 @@ Il caso è meno chiaro. Un piccolo forno da giardino può essere trattato come a
 
 > Prima di costruire o installare un forno, un camino, una stufa o un barbecue, chiedi all'ufficio tecnico del Comune.
 
-# Stufe e camini a legna in Lombardia
-- Gli impianti si classificano da 0 a 5 stelle
-- Quelli a 0, 1 e 2 stelle sono vietati; per usare un impianto già installato servono di norma almeno 3 stelle, con alcune eccezioni (per esempio unico sistema di riscaldamento, alta efficienza, piccoli apparecchi occasionali)
-- I nuovi impianti devono avere almeno 4 stelle e rispettare limiti di emissione delle polveri, più severi sotto i 300 m di quota
-- Dal 1° ottobre al 31 marzo, nei periodi di accumulo degli inquinanti, scattano misure temporanee più severe: per esempio il divieto di usare impianti fino a 3 stelle dove esiste un riscaldamento alternativo
-- Il pellet deve essere certificato in classe A1
+# Stufe e camini a legna: regole ambientali
+- In tutta Italia gli impianti a biomassa (legna, pellet) sono classificati da 1 a 5 stelle in base alle emissioni (DM 186/2017): la classe è indicata nel certificato dell'apparecchio
+- I divieti e i limiti d'uso, però, sono stabiliti da Regioni e Comuni e cambiano molto: sono più severi nelle zone con aria molto inquinata, come il bacino padano, dove per esempio gli impianti con poche stelle possono essere vietati e per i nuovi serve una classe alta
+- Nei periodi di accumulo degli inquinanti (di solito autunno e inverno) possono scattare limitazioni temporanee, anche per apparecchi già installati
+- Per il pellet è richiesta una certificazione di qualità (per esempio classe A1)
+- Prima di acquistare o installare un apparecchio, chiedi all'ufficio tecnico del proprio Comune (o all'ufficio ambiente) quali regole valgono nella tua zona
 
-> Queste regole cambiano spesso e le informazioni in circolazione non sempre coincidono: controlla quelle aggiornate della Regione e del tuo Comune.
+> Queste regole cambiano spesso e le informazioni in circolazione non sempre coincidono: controlla quelle aggiornate della propria Regione e rivolgiti all'ufficio tecnico del proprio Comune.
 
 # Strutture, cemento armato e muri portanti
 - Fondazioni, solai, travi e muri portanti sono opere strutturali: servono il progetto e la direzione lavori di un tecnico abilitato
@@ -249,7 +249,7 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 # Il lavoro sulle strutture non è bricolage
 - Fondazioni, pilastri, travi e solai sono elementi portanti: vanno progettati e calcolati da un tecnico abilitato (ingegnere, architetto, geometra nei limiti di legge) e realizzati con un'impresa.
 - Servono titolo edilizio, deposito strutturale e collaudo, secondo le norme tecniche per le costruzioni in vigore.
-- Il fai da te riguarda semmai piccole opere non strutturali: un cordolo di un muretto in giardino, un massetto, un riempimento. Anche in questi casi, informati sulle regole del tuo Comune.
+- Il fai da te riguarda semmai piccole opere non strutturali: un cordolo di un muretto in giardino, un massetto, un riempimento. Anche in questi casi, rivolgiti all'ufficio tecnico del proprio Comune per le regole che valgono.
 
 # Come si conserva nel tempo
 - Il ferro dentro il calcestruzzo è protetto dalla basicità del cemento, ma solo se è coperto da uno strato sufficiente di calcestruzzo compatto, il copriferro.
@@ -296,7 +296,7 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 # La terra cruda
 - Adobe: mattoni di argilla, sabbia e paglia, essiccati al sole. Pisé: terra battuta in casseri. Esistono anche blocchi industriali di terra cruda alleggerita.
 - Vantaggi: grande massa termica, ottimo assorbimento dell'umidità, buona fonoassorbenza, riciclabile.
-- Limiti: teme l'acqua, quindi servono basamento in pietra o mattoni cotti pieni, tetto con gronda ampia e protezione dall'umidità. In Italia la terra cruda strutturale è poco diffusa e richiede un tecnico esperto. Per costruire con questo materiale informati bene sulle regole del tuo Comune e sulle normative antisismiche.
+- Limiti: teme l'acqua, quindi servono basamento in pietra o mattoni cotti pieni, tetto con gronda ampia e protezione dall'umidità. In Italia la terra cruda strutturale è poco diffusa e richiede un tecnico esperto. Per costruire con questo materiale rivolgiti all'ufficio tecnico del proprio Comune per le regole urbanistiche e sismiche che valgono nella tua zona.
 - Per tramezzi e murature interne non portanti, i blocchi in terra cruda sono più semplici da usare, anche a vista o con intonaco di terra.
 
 # Cosa fare in pratica
