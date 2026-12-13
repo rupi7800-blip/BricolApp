@@ -4,7 +4,7 @@
    Le schede sono scritte in forma originale sulla pratica comune del bricolage;
    per ogni settore ci sono i rimandi alle fonti libere dove approfondire. */
 window.BRICOL_SETTORI = [
-  { id: "muratura",     nome: "Muratura",     icona: "🧱", avviso: "Forni, camini, stufe in muratura e barbecue (anche piccoli) richiedono una pratica in Comune. Prima di costruire, chiedi all'ufficio tecnico del Comune: le informazioni sono gratuite e le regole cambiano da Comune a Comune.", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "intonaco stucco piastrelle muratura" },
+  { id: "muratura",     nome: "Muratura",     icona: "🧱", avviso: "Forni, camini, stufe in muratura e barbecue possono richiedere una comunicazione o un'autorizzazione, a seconda dell'opera, delle dimensioni e della zona. Prima di costruire, chiedi all'ufficio tecnico del Comune, meglio per iscritto: le regole cambiano da Comune a Comune.", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "intonaco stucco piastrelle muratura" },
   { id: "idraulica",    nome: "Idraulica",    icona: "🚰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "idraulica rubinetto sifone" },
   { id: "falegnameria", nome: "Falegnameria", icona: "🪚", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "falegnameria legno verniciatura" },
   { id: "serramenti",   nome: "Serramenti",   icona: "🪟", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "serramenti finestre persiane" },
@@ -226,5 +226,5 @@ window.BRICOL_MAT_EXTRA = ["Cemento","Cemento a presa rapida","Calce idrata","Ca
 
 /* Avvisi che compaiono accanto a un materiale negli elenchi e nelle schede (chiave: nome in minuscolo). */
 window.BRICOL_AVVISI_MAT = {
-  "catramina": "Prodotto al catrame: usa guanti e ambiente arieggiato e leggi la scheda di sicurezza. Oggi esistono anche guaine e vernici bituminose a freddo."
+  "catramina": "Prodotto a base di catrame: le sostanze derivate dal catrame di carbone sono soggette a restrizioni in Europa perché cancerogene. Meglio vernici o guaine bituminose a freddo. In ogni caso leggi la scheda di sicurezza, usa guanti e lavora in ambiente arieggiato."
 };
