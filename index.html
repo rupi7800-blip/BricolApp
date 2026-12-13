@@ -119,6 +119,7 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 <script src="data/preparazioni.js"></script>
 <script src="data/guide.js"></script>
 <script src="js/scambio.js"></script>
+<script src="js/backup.js"></script>
 <script>
 (function(){
 "use strict";
@@ -510,6 +511,34 @@ function listaPerAmbito(v){
   if(v&&v!=="tutte")return ls.filter(function(l){return l.settore===v});
   return ls;
 }
+function backupUi(){
+  var BK=BricolBackup,st=$("#bkst");
+  function descr(){
+    if(!BK.supportato){st.innerHTML='Questo browser non permette di scegliere una cartella (succede su iPhone, iPad e con alcuni browser). «Fai backup ora» scarica il file nella cartella dei download: poi spostalo dove vuoi.';$("#bkscegli").hidden=true;$("#bkrip").hidden=true;$("#bkauto").parentNode.hidden=true;return}
+    BK.cartella().then(function(h){var o=BK.opzioni();
+      st.innerHTML=h?'Cartella: <b>'+esc(h.name)+'</b>'+(o.ultimo?' · ultimo backup: '+esc(o.ultimo):' · nessun backup ancora')+'. Si tengono gli ultimi 10 file.':'Nessuna cartella scelta: scegli dove salvare i backup (per esempio una cartella sincronizzata con il tuo cloud).';
+      $("#bkauto").checked=!!o.auto&&!!h});
+  }
+  descr();
+  function scarico(){scarica(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),"bricolapp-backup-"+oggi()+".json");avviso("Backup scaricato ✓")}
+  $("#bkscegli").onclick=function(){BK.scegli().then(function(h){avviso("Cartella scelta: "+h.name);descr()}).catch(function(e){if(e&&e.name!=="AbortError")alert("Non riesco a usare questa cartella: "+(e.message||e))})};
+  $("#bkora").onclick=function(){
+    if(!BK.supportato)return scarico();
+    BK.cartella().then(function(h){
+      if(!h){return BK.scegli().then(function(){return BK.scrivi(JSON.stringify(S,null,1),true)})}
+      return BK.scrivi(JSON.stringify(S,null,1),true)
+    }).then(function(r){if(r){avviso("Backup salvato in «"+r.cartella+"» ✓");descr()}}).catch(function(e){if(e&&e.name==="AbortError")return;alert(e&&e.message==="permesso"?"Serve il permesso di scrivere nella cartella. Riprova e consenti.":"Backup non riuscito: "+(e.message||e))})};
+  $("#bkauto").onchange=function(){var on=this.checked;BK.cartella().then(function(h){if(on&&!h){alert("Scegli prima una cartella.");$("#bkauto").checked=false;return}BK.setOpz({auto:on});avviso(on?"Backup automatico attivo":"Backup automatico spento")})};
+  $("#bkrip").onclick=function(){
+    BK.lista(true).then(function(l){var b=$("#bklist");
+      if(!l.length){b.innerHTML='<p class="sub">Nessun backup trovato nella cartella.</p>';return}
+      b.innerHTML='<label class="f">Scegli il backup da ripristinare</label><select id="bksel">'+l.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><div class="actions"><button class="btn d" id="bkgo">Ripristina (sostituisce i dati attuali)</button></div>';
+      $("#bkgo").onclick=function(){var n=$("#bksel").value;
+        BK.leggi(n,true).then(function(t){var d=JSON.parse(t);if(typeof d!=="object"||!d||(!d.lavori&&!d.settori&&!d.att))throw 0;
+          if(!confirm("Ripristinare «"+n+"»? Sostituisce i dati attuali di questo dispositivo."))return;
+          localStorage.setItem(KEY,JSON.stringify(d));S=load();avviso("Ripristinato ✓");vistaAltro()}).catch(function(){alert("Non riesco a leggere questo backup.")})};
+    }).catch(function(e){if(e&&e.name==="AbortError")return;alert(e&&e.message==="permesso"?"Serve il permesso di leggere la cartella.":"Cartella non disponibile: scegline un'altra.")})};
+}
 function vistaAltro(){
   nav("altro");
   var mie=S.lavori.length;
@@ -522,6 +551,9 @@ function vistaAltro(){
    '<label style="display:flex;gap:8px;align-items:center;margin:0 0 4px"><input type="checkbox" id="conp"> Includi anche l\'attrezzatura e i materiali che possiedo</label>'+
    '<div class="actions"><button class="btn p" id="ejson">⬇ Esporta JSON</button><button class="btn p" id="emd">⬇ Esporta Markdown</button><label class="btn" style="cursor:pointer">⬆ Importa JSON o MD<input type="file" id="imp2" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" hidden></label></div>'+
    '<p class="sub" style="margin:8px 0 0;font-size:12.5px">L\'importazione aggiunge al tuo archivio senza cancellare nulla.</p></div>'+
+   '<div class="card" style="margin-top:12px" id="bkcard"><h3 style="font-size:17px">Backup in una cartella</h3><div id="bkst" class="sub" style="margin:6px 0 8px">Controllo…</div>'+
+   '<div class="actions"><button class="btn" id="bkscegli">📁 Scegli cartella</button><button class="btn p" id="bkora">💾 Fai backup ora</button><button class="btn" id="bkrip">↩ Ripristina da cartella</button></div>'+
+   '<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="bkauto"> Backup automatico (una volta al giorno, quando apri l\'app)</label><div id="bklist"></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Copia di sicurezza completa</h3><p class="sub" style="margin:6px 0 0">Salva tutto (anche le spunte) o ripristinalo su un altro dispositivo. Il ripristino <b>sostituisce</b> i dati attuali.</p>'+
    '<div class="actions"><button class="btn" id="exp">⬇ Salva copia</button><label class="btn" style="cursor:pointer">⬆ Ripristina<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Installa l\'app</h3><p class="sub" style="margin:6px 0 0">Su telefono: menu del browser → «Aggiungi a schermata Home» (o «Installa app»). Dopo la prima apertura funziona anche senza rete.</p><div class="actions"><button class="btn" id="inst" hidden>Installa BricolApp</button></div></div>'+
@@ -538,6 +570,7 @@ function vistaAltro(){
       if(!confirm("Ripristinare la copia? Sostituisce i dati attuali di questo dispositivo."))return;
       localStorage.setItem(KEY,JSON.stringify(d));S=load();alert("Fatto.");vistaAltro();
     }catch(x){alert("File non valido.")}};r.readAsText(f)};
+  backupUi();
   if(window._inst){$("#inst").hidden=false;$("#inst").onclick=function(){window._inst.prompt();window._inst=null;$("#inst").hidden=true}}
 }
 function vistaCerca(t){
@@ -581,6 +614,7 @@ $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"&&this.value.tr
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._inst=e});
 if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 route();
+if(window.BricolBackup)BricolBackup.auto(function(){return JSON.stringify(S,null,1)}).then(function(x){if(x&&!x.ok)avviso("Backup automatico non fatto: apri Altro e premi «Fai backup ora»");else if(x&&x.ok)avviso("Backup automatico salvato ✓")});
 })();
 </script>
 </body>

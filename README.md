@@ -31,3 +31,4 @@ Stile e architettura ripresi da Rimedia.
 - **PDF / Stampa** e **Excel** (.xlsx, con foglio «Da procurare») per una scheda, un settore o tutte le schede; dalla pagina «Altro».
 - **Esporta JSON o Markdown** delle proprie schede, settori, preparazioni, guide e voci (con, a scelta, ciò che si possiede) e **importa** file JSON o MD di altri utenti: l'importazione aggiunge senza cancellare.
 - Copia di sicurezza completa e ripristino (sostituisce i dati).
+- **Backup in una cartella** scelta dall'utente (Chrome, Edge e simili su computer): backup ora, backup automatico giornaliero, ultimi 10 file, ripristino da cartella. Dove il browser non lo permette, il backup si scarica come file.
