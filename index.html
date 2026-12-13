@@ -87,7 +87,6 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 .hint{color:var(--muted);font-size:12.5px;font-weight:400}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.fonti a{margin-right:10px}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--sage)}
@@ -216,7 +215,7 @@ function vistaSettore(id){
   h+='<div class="actions"><a class="btn p" href="#/nuovo?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi un lavoro</a><a class="btn" href="#/nuova-guida?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi una guida</a>';
   h+='<button class="btn" id="pdfs">🖨 PDF / Stampa</button><button class="btn" id="xlss">📊 Excel</button>';
   if(isMine(s))h+='<button class="btn d" id="delsec">Elimina settore</button>';
-  h+='</div>'+fontiHtml(s);
+  h+='</div>';
   app.innerHTML=h;
   app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){filtro=+b.dataset.f;vistaSettore(id)}});
   $("#pdfs").onclick=function(){stampaLavori(ls,s.nome)};$("#xlss").onclick=function(){excelLavori(ls,s.id)};
@@ -225,14 +224,6 @@ function vistaSettore(id){
     if(!confirm("Eliminare il settore"+(n?" e le sue "+n+" schede":"")+"?"))return;
     S.settori=S.settori.filter(function(x){return x.id!==id});S.lavori=S.lavori.filter(function(l){return l.settore!==id});save();location.hash="#/settori";
   };
-}
-function fontiHtml(s){
-  if(!s.cerca)return"";
-  var q=encodeURIComponent(s.cerca);
-  return '<h3 style="margin:26px 0 6px;font-size:16px">Per approfondire (database liberi)</h3><div class="fonti">'+
-   '<a href="https://it.wikibooks.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikibooks</a>'+
-   '<a href="https://it.wikipedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikipedia</a>'+
-   '<a href="https://commons.wikimedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
 }
 function avvMat(tipo,n){var t=tipo==='mat'&&BRICOL_AVVISI_MAT[norm(n)];return t?'<span class="avv">⚠️ '+esc(t)+'</span>':""}
 function listaChecks(tipo,nomi){
