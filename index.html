@@ -135,6 +135,7 @@ function uniq(a){var seen={},o=[];a.forEach(function(x){var k=norm(x);if(k&&!see
 function elenco(tipo){ /* tipo: att | mat → nomi unici */
   var campo=tipo==="att"?"attrezzi":"materiali",extra=tipo==="att"?S.extraAtt:S.extraMat,a=[];
   lavori().forEach(function(l){a=a.concat(l[campo]||[])});
+  a=a.concat(tipo==="att"?BRICOL_ATT_EXTRA:BRICOL_MAT_EXTRA);
   return uniq(a.concat(extra)).sort(function(x,y){return x.localeCompare(y,"it")});
 }
 function ho(tipo,nome){return !!S[tipo][norm(nome)]}
@@ -214,7 +215,7 @@ function prepCard(p,titolo){
     (p.tabella?'<b class="l">Proporzioni in base al lavoro</b><div class="tw"><table><thead><tr>'+p.tabella.intestazione.map(function(x){return'<th>'+esc(x)+'</th>'}).join("")+'</tr></thead><tbody>'+p.tabella.righe.map(function(r){return'<tr>'+r.map(function(c,i){return(i?'<td>':'<th scope="row">')+esc(c)+(i?'</td>':'</th>')}).join("")+'</tr>'}).join("")+'</tbody></table></div>':"")+
     ((p.ingredienti||[]).length?'<b class="l">Ingredienti</b><ul>'+li(p.ingredienti)+'</ul>':"")+
     ((p.passi||[]).length?'<b class="l">Come si prepara</b><ol>'+li(p.passi)+'</ol>':"")+
-    (p.nota?'<p class="pn">💡 '+esc(p.nota)+'</p>':"")+'</div>';
+    (p.nota?'<p class="pn">💡 '+esc(p.nota)+'</p>':"")+(p.fonte?'<p class="pn">Fonte: '+esc(p.fonte)+'</p>':"")+'</div>';
 }
 function prepHtml(l){
   var ps=prepIds(l).map(getPrep).filter(Boolean);

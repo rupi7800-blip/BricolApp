@@ -219,3 +219,7 @@ window.BRICOL_LAVORI = [
   passi:["Misura la larghezza e segna l'altezza dei supporti: circa 10-15 cm sopra la finestra.","Controlla con la livella.","Fora, inserisci i tasselli e fissa i supporti.","Infila le tende e appoggia il bastone."],
   note:"Per tende pesanti, aggiungi un supporto centrale." }
 ];
+
+/* Voci di base che compaiono negli elenchi «Attrezzatura» e «Materiali» anche se nessuna scheda le usa ancora. */
+window.BRICOL_ATT_EXTRA = ["Rotella metrica","Filo a piombo","Scalpello a punta","Scalpello piatto","Mazzuolo","Cazzuolino","Piccone","Badile","Carriola","Betoniera","Pinza taglia-piastrelle","Frattazzo","Cazzuola","Secchio da edilizia","Setaccio"];
+window.BRICOL_MAT_EXTRA = ["Cemento","Cemento a presa rapida","Calce idrata","Calce idraulica","Grassello di calce","Sabbia","Ghiaia","Pietrisco","Gesso","Argilla espansa (leca)","Mattoni","Mattoni refrattari","Catramina","Colla vinilica","Silicone"];
