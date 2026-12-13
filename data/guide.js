@@ -274,4 +274,35 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 - La bussola devia vicino al ferro, ma questo non significa che l'edificio faccia male a chi ci abita.
 
 > Per ogni dubbio su fessure, cedimenti o ferri a vista in elementi portanti, ferma i lavori e chiedi un parere a un tecnico.` }
+,
+{ id: "mu-g7", settore: "muratura", titolo: "Murature portanti: laterizio e terra cruda",
+  testo: `Le murature portanti reggono il peso dell'edificio. Chi costruisce o ristruttura sceglie i materiali anche per comfort, durata e consumi, non solo per il prezzo. Come per le strutture in cemento armato, la progettazione e il calcolo spettano a un tecnico abilitato; qui trovi le nozioni per capire e dialogare con chi progetta.
+
+# Le qualità da confrontare
+- Permeabilità al vapore e traspirabilità: la parete deve lasciar uscire l'umidità prodotta in casa senza lasciarsi attraversare dall'acqua di pioggia.
+- Isolamento termico e inerzia termica (capacità di accumulare calore e restituirlo lentamente, utile contro il caldo estivo).
+- Resistenza meccanica, peso, resistenza al fuoco, isolamento acustico.
+- Costo, durata, facilità di posa e riciclabilità.
+- La trasmittanza termica (U) misura quanto calore passa attraverso un metro quadrato di parete per ogni grado di differenza tra dentro e fuori: si esprime in W/m²K. Più è bassa, meglio la parete isola. I limiti da rispettare cambiano con zona climatica e tipo di intervento: chiedili al tecnico.
+
+# I laterizi (mattoni in argilla cotta)
+- Possono servire per muri pieni, tamponamenti, tramezzi, anche con intercapedine.
+- Per ridurre peso e migliorare l'isolamento esistono i laterizi forati e porizzati: l'argilla viene impastata con un materiale che brucia in cottura e lascia piccole cavità.
+- Come agente alleggerente si usano segatura di legno, pula di riso, perlite o sferette di polistirolo. Il polistirolo brucia in cottura e può lasciare residui; per chi vuole ridurre questo aspetto, sono preferibili i blocchi porizzati con materiali di origine naturale. Chiedi al produttore le dichiarazioni di prestazione e le certificazioni ambientali.
+- I blocchi "a T" (tipo Trieste) permettono di fare pareti di spessore diverso con posa sfalsata, che riduce i ponti termici (punti dove il calore passa più facilmente).
+- Nelle murature portanti i fori vanno disposti nella direzione dei carichi verticali.
+- I giunti di malta orizzontali e verticali, e le zone di appoggio, sono le parti dove si perde più calore: si usano malte termiche o giunti sottili, secondo il blocco.
+
+# La terra cruda
+- Adobe: mattoni di argilla, sabbia e paglia, essiccati al sole. Pisé: terra battuta in casseri. Esistono anche blocchi industriali di terra cruda alleggerita.
+- Vantaggi: grande massa termica, ottimo assorbimento dell'umidità, buona fonoassorbenza, riciclabile.
+- Limiti: teme l'acqua, quindi servono basamento in pietra o mattoni cotti pieni, tetto con gronda ampia e protezione dall'umidità. In Italia la terra cruda strutturale è poco diffusa e richiede un tecnico esperto. Per costruire con questo materiale informati bene sulle regole del tuo Comune e sulle normative antisismiche.
+- Per tramezzi e murature interne non portanti, i blocchi in terra cruda sono più semplici da usare, anche a vista o con intonaco di terra.
+
+# Cosa fare in pratica
+- Scegli i materiali in base a clima, esposizione e uso della casa.
+- Un buon isolamento si ottiene combinando muratura e isolante, ad esempio un cappotto esterno; evita ponti termici a ogni giunzione.
+- Per il resto, affidati a un progettista e a un'impresa di fiducia.
+
+> Per la parte strutturale e per i valori di legge su isolamento termico serve sempre un tecnico: ogni costruzione è un caso a sé.` }
 ];
