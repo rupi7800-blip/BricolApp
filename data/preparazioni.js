@@ -38,6 +38,24 @@ window.BRICOL_PREP = {
     passi: ["Mescola bene la pittura nel barattolo prima di usarla.", "Versa la quantità che userai in una vaschetta.", "Per la prima mano aggiungi circa 1 parte di acqua ogni 4 di pittura (25 %). Per la seconda mano, circa 1 ogni 8–10.", "Mescola e prova su un tratto di parete nascosto."],
     nota: "Diluisci sempre secondo la scheda del prodotto: troppa acqua riduce la copertura e lascia colature."
   },
+  maltanp: {
+    nome: "Malta non premiscelata (cemento, calce e sabbia)",
+    quanto: "Si misura a volume, con lo stesso secchio per ogni componente",
+    tabella: {
+      intestazione: ["Lavoro", "Cemento", "Calce", "Sabbia", "Aspetto"],
+      righe: [
+        ["Allettamento di mattoni e blocchi (interni)", "1 parte · 12,5 %", "1 parte · 12,5 %", "6 parti · 75 %", "Sabbia media, impasto plastico"],
+        ["Muretti esterni, basi e zoccoli", "1 parte · 20 %", "—", "4 parti · 80 %", "Sabbia media, impasto plastico"],
+        ["Arriccio (primo strato di intonaco)", "1 parte · 8,3 %", "2 parti · 16,7 %", "9 parti · 75 %", "Sabbia grossa, impasto cremoso"],
+        ["Intonaco civile o finitura", "—", "1 parte · 25 %", "3 parti · 75 %", "Sabbia fine setacciata, cremoso e liscio"],
+        ["Massetto per sottofondo di pavimento", "1 parte · 16,7 %", "—", "5 parti · 83,3 %", "Terra umida: se stretta in mano tiene la forma"],
+        ["Riempire fori e riparazioni piccole", "1 parte · 33,3 %", "—", "2 parti · 66,7 %", "Sabbia fine, impasto denso"]
+      ]
+    },
+    ingredienti: ["Cemento (tipo 32,5 o 42,5 in sacco)", "Calce idrata in sacco (dove prevista)", "Sabbia pulita e asciutta, setacciata se serve fine (senza terra o foglie)", "Acqua pulita: circa 0,5–0,6 L per ogni kg di cemento, meno se la sabbia è umida", "Secchio per misurare, mastello o carriola, cazzuola o zappetta"],
+    passi: ["Scegli la riga della tabella e usa lo stesso secchio per tutte le parti (per esempio 1 secchio di cemento e 4 di sabbia).", "Mescola a secco sabbia, cemento e calce finché il colore è uniforme.", "Forma un cratere al centro e versa circa metà dell'acqua.", "Porta pian piano l'asciutto verso il centro mescolando, e aggiungi l'acqua a poco a poco.", "Smetti quando l'impasto ha la consistenza indicata nell'ultima colonna: non deve colare dalla cazzuola.", "Lascia riposare 5 minuti e rimescola. Per piccoli getti puoi usare un secchio e una frusta su trapano."],
+    nota: "Più cemento significa più resistenza, ma anche più ritiro e crepe: non esagerare. Usa l'impasto entro circa un'ora e non rimetterci acqua quando inizia a far presa. Cemento e calce sono caustici: guanti, occhiali e mascherina. Per costruire o rinforzare strutture chiedi a un tecnico."
+  },
   gesso: {
     nome: "Gesso da stuccatore",
     quanto: "Un piccolo impasto: 0,5 kg di gesso",
@@ -76,10 +94,10 @@ window.BRICOL_PREP = {
 };
 window.BRICOL_JOBPREP = {
   "mu-1": ["stucco"],
-  "mu-2": ["malta"],
+  "mu-2": ["malta", "maltanp"],
   "mu-3": ["colla", "fuga"],
   "mu-4": ["pittura"],
-  "mu-5": ["gesso", "stucco"],
+  "mu-5": ["gesso", "stucco", "maltanp"],
   "id-3": ["bicarbonato"],
   "id-6": ["calcare"],
   "fa-1": ["stuccolegno"],
