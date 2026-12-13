@@ -96,8 +96,13 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 .hero-s{display:block;max-width:none}.hero-s input{color:var(--ink);padding:11px 0}
 .hh{font-size:20px;margin:24px 0 10px;color:var(--forest)}
 .home-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#pa{display:none}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:60;background:var(--forest);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pj h2{font-size:22px;margin:0 0 4px}.pj h3{font-size:15px;margin:12px 0 4px}.pj .cols{display:flex;gap:24px}.pj .cols>div{flex:1}.pj ul{margin:0;padding-left:18px;list-style:none}.pj ul li:before{content:"☐ ";margin-left:-18px}.pj ul li.ok:before{content:"☑ "}
+.pj ol{margin:0;padding-left:22px}.pj .nt{border:1px solid #999;padding:6px 10px;margin-top:10px}.pj{page-break-after:always}.pj:last-child{page-break-after:auto}
+.pa-h{font-size:13px;color:#555;margin:0 0 14px}
 @media(max-width:560px){.logo span{display:none}h1{font-size:24px}}
-@media print{header,nav,.fab,.actions,.back{display:none}body{background:#fff}}
+@media print{header,nav,.fab,.actions,.back,.toast{display:none}body{background:#fff}body.printing main{display:none}body.printing #pa{display:block}body.printing{font-size:12pt}}
 </style>
 </head>
 <body>
@@ -113,6 +118,8 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 <script src="data/lavori.js"></script>
 <script src="data/preparazioni.js"></script>
 <script src="data/guide.js"></script>
+<script src="js/scambio.js"></script>
+<script src="js/backup.js"></script>
 <script>
 (function(){
 "use strict";
@@ -207,10 +214,12 @@ function vistaSettore(id){
   if(gs.length)h+='<h3 class="pgroup" style="margin-top:4px">Guide</h3><div class="list" style="margin-bottom:6px">'+gs.map(guidaRiga).join("")+'</div><h3 class="pgroup">Lavori</h3>';
   h+='<div class="list">'+(ls.length?ls.map(schedaLista).join(""):'<div class="empty">Nessuna scheda qui. Se sai fare questo lavoro, aggiungila tu!</div>')+'</div>';
   h+='<div class="actions"><a class="btn p" href="#/nuovo?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi un lavoro</a><a class="btn" href="#/nuova-guida?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi una guida</a>';
+  h+='<button class="btn" id="pdfs">🖨 PDF / Stampa</button><button class="btn" id="xlss">📊 Excel</button>';
   if(isMine(s))h+='<button class="btn d" id="delsec">Elimina settore</button>';
   h+='</div>'+fontiHtml(s);
   app.innerHTML=h;
   app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){filtro=+b.dataset.f;vistaSettore(id)}});
+  $("#pdfs").onclick=function(){stampaLavori(ls,s.nome)};$("#xlss").onclick=function(){excelLavori(ls,s.id)};
   var d=$("#delsec");if(d)d.onclick=function(){
     var n=lavori().filter(function(l){return l.settore===id}).length;
     if(!confirm("Eliminare il settore"+(n?" e le sue "+n+" schede":"")+"?"))return;
@@ -351,11 +360,12 @@ function vistaLavoro(id){
   h+='<h3>Attrezzatura</h3>'+listaChecks("att",l.attrezzi)+'<h3>Materiale</h3>'+listaChecks("mat",l.materiali);
   h+=prepHtml(l)+'<h3>Come si fa</h3><ol>'+(l.passi||[]).map(function(p){return'<li>'+esc(p)+'</li>'}).join("")+'</ol>';
   if(l.note)h+='<div class="note">⚠️ '+esc(l.note)+'</div>';
-  h+='<div class="actions"><button class="btn" onclick="window.print()">🖨 Stampa</button>';
+  h+='<div class="actions"><button class="btn p" id="salva">💾 Salva</button><button class="btn" id="pdfl">🖨 PDF / Stampa</button><button class="btn" id="xlsl">📊 Excel</button>';
   if(isMine(l))h+='<a class="btn" style="text-decoration:none" href="#/nuovo?m='+esc(l.id)+'">✎ Modifica</a><button class="btn d" id="dellav">Elimina</button>';
   h+='</div></div>';
   app.innerHTML=h;
   app.querySelectorAll("input[data-t]").forEach(function(c){c.onchange=function(){S[c.dataset.t][norm(c.dataset.n)]=c.checked;save();var y=window.scrollY;vistaLavoro(id);window.scrollTo(0,y)}});
+  $("#salva").onclick=salvaOra;$("#pdfl").onclick=function(){stampaLavori([l],l.titolo)};$("#xlsl").onclick=function(){excelLavori([l],"scheda")};
   var d=$("#dellav");if(d)d.onclick=function(){if(confirm("Eliminare questa scheda?")){S.lavori=S.lavori.filter(function(x){return x.id!==id});save();location.hash="#/settore/"+l.settore}};
 }
 function vistaInventario(tipo){
@@ -366,6 +376,7 @@ function vistaInventario(tipo){
   var h='<h1>'+titolo+'</h1><p class="sub">Spunta quello che hai: nelle schede vedrai subito cosa ti manca.</p>';
   h+='<div class="addrow"><input type="text" id="nuovo" placeholder="Aggiungi '+(tipo==="att"?"un attrezzo":"un materiale")+'…" aria-label="Nome"><button class="btn p" id="add">Aggiungi</button></div>';
   h+='<div class="prog"><i style="width:'+(tot?Math.round(mio/tot*100):0)+'%"></i></div><small class="sub">Ne hai '+mio+' su '+tot+'</small>';
+  h+='<div class="actions" style="margin-top:6px"><button class="btn p" id="salva">💾 Salva</button><small class="sub" style="align-self:center">Le spunte si salvano anche da sole.</small></div>';
   h+='<ul class="items" style="margin-top:8px">'+nomi.map(function(n){
     var on=ho(tipo,n),mia=extra.some(function(e){return norm(e)===norm(n)});
     return '<li><label><input type="checkbox" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+avvMat(tipo,n)+'</span></label>'+(mia?'<button class="x" data-del="'+esc(n)+'" aria-label="Elimina '+esc(n)+'">✕</button>':"")+'</li>';
@@ -373,7 +384,7 @@ function vistaInventario(tipo){
   app.innerHTML=h;
   function aggiungi(){var v=$("#nuovo").value.trim();if(!v)return;
     if(!nomi.some(function(n){return norm(n)===norm(v)}))extra.push(v);S[tipo][norm(v)]=true;save();vistaInventario(tipo)}
-  $("#add").onclick=aggiungi;$("#nuovo").onkeydown=function(e){if(e.key==="Enter")aggiungi()};
+  $("#salva").onclick=salvaOra;$("#add").onclick=aggiungi;$("#nuovo").onkeydown=function(e){if(e.key==="Enter")aggiungi()};
   app.querySelectorAll("input[data-n]").forEach(function(c){c.onchange=function(){S[tipo][norm(c.dataset.n)]=c.checked;save();var y=window.scrollY;vistaInventario(tipo);window.scrollTo(0,y)}});
   app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var n=b.dataset.del;var arr=tipo==="att"?"extraAtt":"extraMat";S[arr]=S[arr].filter(function(e){return norm(e)!==norm(n)});delete S[tipo][norm(n)];save();vistaInventario(tipo)}});
 }
@@ -402,24 +413,164 @@ function vistaForm(query){
     save();location.hash="#/lavoro/"+o.id;
   };
 }
+/* ---------- salvataggio, stampa, esportazione, condivisione ---------- */
+var _toast;
+function avviso(m){var t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=m;t.style.display="";clearTimeout(_toast);_toast=setTimeout(function(){t.style.display="none"},2600)}
+function salvaOra(){save();avviso("Salvato su questo dispositivo ✓")}
+function scarica(blob,nome){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function oggi(){return new Date().toISOString().slice(0,10)}
+function nomeSettore(id){var s=settore(id);return s?s.nome:id}
+function nomiPrep(l){return prepIds(l).map(function(i){var p=getPrep(i);return p?p.nome:""}).filter(Boolean)}
+function mancanti(ls){
+  var m={};
+  ls.forEach(function(l){[["att",l.attrezzi],["mat",l.materiali]].forEach(function(x){(x[1]||[]).forEach(function(n){
+    if(ho(x[0],n))return;var k=x[0]+"|"+norm(n);(m[k]=m[k]||{nome:n,tipo:x[0]==="att"?"Attrezzo":"Materiale",lavori:[]}).lavori.push(l.titolo)})})});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.tipo<b.tipo?-1:a.tipo>b.tipo?1:a.nome.localeCompare(b.nome)});
+}
+function excelLavori(ls,nome){
+  if(!ls.length){avviso("Nessuna scheda da esportare");return}
+  var r=[["Settore","Lavoro","Difficoltà","Tempo","Attrezzatura","Materiale","Preparazioni","Come si fa","Avvertenze"]];
+  ls.forEach(function(l){r.push([nomeSettore(l.settore),l.titolo,DIFF[l.diff],l.tempo,(l.attrezzi||[]).join("\n"),(l.materiali||[]).join("\n"),nomiPrep(l).join("\n"),(l.passi||[]).map(function(p,i){return (i+1)+". "+p}).join("\n"),l.note||""])});
+  var sp=[["Voce","Tipo","Serve per","Ce l'ho?"]];
+  mancanti(ls).forEach(function(x){sp.push([x.nome,x.tipo,x.lavori.join("; "),"No"])});
+  var blob=BricolIO.xlsx([{nome:"Lavorazioni",righe:r,larghezze:[16,34,13,18,32,32,28,70,40]},{nome:"Da procurare",righe:sp,larghezze:[36,13,60,10]}]);
+  scarica(blob,"bricolapp-"+(nome||"lavorazioni")+"-"+oggi()+".xlsx");avviso("File Excel creato ✓");
+}
+function stampaLavori(ls,titolo){
+  if(!ls.length){avviso("Nessuna scheda da stampare");return}
+  var h="";
+  ls.forEach(function(l){
+    h+='<section class="pj"><h2>'+esc(l.titolo)+'</h2><p class="pa-h">'+esc(nomeSettore(l.settore))+' · '+DIFF[l.diff]+' · ⏱ '+esc(l.tempo)+'</p>'+
+      '<div class="cols"><div><h3>Attrezzatura</h3><ul>'+(l.attrezzi||[]).map(function(a){return'<li'+(ho("att",a)?' class="ok"':"")+'>'+esc(a)+'</li>'}).join("")+'</ul></div>'+
+      '<div><h3>Materiale</h3><ul>'+(l.materiali||[]).map(function(a){return'<li'+(ho("mat",a)?' class="ok"':"")+'>'+esc(a)+'</li>'}).join("")+'</ul></div></div>'+
+      prepHtml(l)+'<h3>Come si fa</h3><ol>'+(l.passi||[]).map(function(p){return'<li>'+esc(p)+'</li>'}).join("")+'</ol>'+(l.note?'<div class="nt">⚠️ '+esc(l.note)+'</div>':"")+'</section>';
+  });
+  var m=mancanti(ls);
+  if(ls.length>1)h+='<section class="pj"><h2>Da procurare</h2><p class="pa-h">Quello che non hai ancora, per le schede stampate.</p><ul>'+(m.length?m.map(function(x){return'<li>'+esc(x.nome)+' <small>('+x.tipo.toLowerCase()+')</small></li>'}).join(""):'<li class="ok">Hai già tutto</li>')+'</ul></section>';
+  var pa=$("#pa");if(!pa){pa=document.createElement("div");pa.id="pa";document.body.appendChild(pa)}
+  pa.innerHTML=h;document.body.classList.add("printing");
+  var old=document.title;document.title=titolo||"BricolApp";
+  var fine=function(){document.body.classList.remove("printing");document.title=old;pa.innerHTML="";window.removeEventListener("afterprint",fine)};
+  window.addEventListener("afterprint",fine);
+  setTimeout(function(){window.print();setTimeout(function(){if(document.body.classList.contains("printing"))fine()},1500)},60);
+}
+function contenutoMio(conPossesso){
+  var c={settori:S.settori,lavori:S.lavori,prep:S.prep,guide:S.guide,extraAtt:S.extraAtt,extraMat:S.extraMat};
+  if(conPossesso)c.possesso={att:elenco("att").filter(function(n){return ho("att",n)}),mat:elenco("mat").filter(function(n){return ho("mat",n)})};
+  return c;
+}
+function esportaJson(conP){
+  var d={app:"BricolApp",formato:1,tipo:"condivisione",esportato:oggi(),contenuto:contenutoMio(conP)};
+  scarica(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}),"bricolapp-condiviso-"+oggi()+".json");avviso("File JSON creato ✓");
+}
+function esportaMd(conP){
+  var nomi={};settori().forEach(function(s){nomi[s.id]=s.nome});
+  scarica(new Blob([BricolIO.mdExport(contenutoMio(conP),nomi)],{type:"text/markdown"}),"bricolapp-condiviso-"+oggi()+".md");avviso("File Markdown creato ✓");
+}
+function unisci(lista,nuovi){nuovi.forEach(function(x){var i=lista.map(function(y){return y.id}).indexOf(x.id);if(i>=0)lista[i]=x;else lista.push(x)})}
+function importaContenuto(c,etichetta){
+  var C=BricolIO.clean,rim=function(a,f){return(Array.isArray(a)?a:[]).map(function(x){return f(x,uid)}).filter(Boolean)};
+  var set=rim(c.settori,C.settore),lav=rim(c.lavori,C.lavoro),pre=rim(c.prep,C.prep),gui=rim(c.guide,C.guida);
+  var eA=BricolIO.arr(c.extraAtt,200),eM=BricolIO.arr(c.extraMat,200);
+  var pos=c.possesso&&typeof c.possesso==="object"?c.possesso:{att:[],mat:[]};
+  var pA=Array.isArray(pos.att)?BricolIO.arr(pos.att,200):[],pM=Array.isArray(pos.mat)?BricolIO.arr(pos.mat,200):[];
+  var tot=set.length+lav.length+pre.length+gui.length+eA.length+eM.length+pA.length+pM.length;
+  if(!tot){alert("Nel file non ho trovato nulla da importare.");return}
+  var riep=[lav.length&&lav.length+" schede",set.length&&set.length+" settori",pre.length&&pre.length+" preparazioni",gui.length&&gui.length+" guide",(eA.length+eM.length)&&(eA.length+eM.length)+" voci di attrezzatura/materiale",(pA.length+pM.length)&&(pA.length+pM.length)+" voci «che possiedo»"].filter(Boolean).join(", ");
+  if(!confirm("Aggiungere al tuo archivio"+(etichetta?" ("+etichetta+")":"")+": "+riep+"?\nQuello che hai già resta; le schede con lo stesso codice vengono aggiornate."))return;
+  unisci(S.settori,set);unisci(S.lavori,lav);unisci(S.prep,pre);unisci(S.guide,gui);
+  eA.concat(pA).forEach(function(n){if(!elenco("att").some(function(x){return norm(x)===norm(n)}))S.extraAtt.push(n)});
+  eM.concat(pM).forEach(function(n){if(!elenco("mat").some(function(x){return norm(x)===norm(n)}))S.extraMat.push(n)});
+  pA.forEach(function(n){S.att[norm(n)]=true});pM.forEach(function(n){S.mat[norm(n)]=true});
+  S.extraAtt=uniq(S.extraAtt);S.extraMat=uniq(S.extraMat);
+  save();avviso("Importato: "+riep);vistaAltro();
+}
+function importaFile(file){
+  var r=new FileReader();
+  r.onload=function(){
+    var t=String(r.result),nome=(file.name||"").toLowerCase();
+    try{
+      if(/\.json$/.test(nome)||/^\s*[{\[]/.test(t)){
+        var d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;
+        if(d.contenuto&&typeof d.contenuto==="object")return importaContenuto(d.contenuto,"da un file condiviso");
+        if(d.lavori||d.settori||d.att||d.prep||d.guide){
+          var pos={att:[],mat:[]};["att","mat"].forEach(function(tp){var o=d[tp];if(o&&typeof o==="object")Object.keys(o).forEach(function(k){if(o[k])pos[tp].push(k)})});
+          return importaContenuto({settori:d.settori,lavori:d.lavori,prep:d.prep,guide:d.guide,extraAtt:d.extraAtt,extraMat:d.extraMat,possesso:pos},"da una copia di sicurezza");
+        }
+        throw 0;
+      }
+      importaContenuto(BricolIO.mdParse(t,uid,settori()),"da un file Markdown");
+    }catch(x){alert("File non valido: non sembra un file di BricolApp (.json o .md).")}
+  };
+  r.readAsText(file);
+}
+function listaPerAmbito(v){
+  var ls=lavori();
+  if(v==="mie")return ls.filter(isMine);
+  if(v&&v!=="tutte")return ls.filter(function(l){return l.settore===v});
+  return ls;
+}
+function backupUi(){
+  var BK=BricolBackup,st=$("#bkst");
+  function descr(){
+    if(!BK.supportato){st.innerHTML='Questo browser non permette di scegliere una cartella (succede su iPhone, iPad e con alcuni browser). «Fai backup ora» scarica il file nella cartella dei download: poi spostalo dove vuoi.';$("#bkscegli").hidden=true;$("#bkrip").hidden=true;$("#bkauto").parentNode.hidden=true;return}
+    BK.cartella().then(function(h){var o=BK.opzioni();
+      st.innerHTML=h?'Cartella: <b>'+esc(h.name)+'</b>'+(o.ultimo?' · ultimo backup: '+esc(o.ultimo):' · nessun backup ancora')+'. Si tengono gli ultimi 10 file.':'Nessuna cartella scelta: scegli dove salvare i backup (per esempio una cartella sincronizzata con il tuo cloud).';
+      $("#bkauto").checked=!!o.auto&&!!h});
+  }
+  descr();
+  function scarico(){scarica(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),"bricolapp-backup-"+oggi()+".json");avviso("Backup scaricato ✓")}
+  $("#bkscegli").onclick=function(){BK.scegli().then(function(h){avviso("Cartella scelta: "+h.name);descr()}).catch(function(e){if(e&&e.name!=="AbortError")alert("Non riesco a usare questa cartella: "+(e.message||e))})};
+  $("#bkora").onclick=function(){
+    if(!BK.supportato)return scarico();
+    BK.cartella().then(function(h){
+      if(!h){return BK.scegli().then(function(){return BK.scrivi(JSON.stringify(S,null,1),true)})}
+      return BK.scrivi(JSON.stringify(S,null,1),true)
+    }).then(function(r){if(r){avviso("Backup salvato in «"+r.cartella+"» ✓");descr()}}).catch(function(e){if(e&&e.name==="AbortError")return;alert(e&&e.message==="permesso"?"Serve il permesso di scrivere nella cartella. Riprova e consenti.":"Backup non riuscito: "+(e.message||e))})};
+  $("#bkauto").onchange=function(){var on=this.checked;BK.cartella().then(function(h){if(on&&!h){alert("Scegli prima una cartella.");$("#bkauto").checked=false;return}BK.setOpz({auto:on});avviso(on?"Backup automatico attivo":"Backup automatico spento")})};
+  $("#bkrip").onclick=function(){
+    BK.lista(true).then(function(l){var b=$("#bklist");
+      if(!l.length){b.innerHTML='<p class="sub">Nessun backup trovato nella cartella.</p>';return}
+      b.innerHTML='<label class="f">Scegli il backup da ripristinare</label><select id="bksel">'+l.map(function(n){return'<option>'+esc(n)+'</option>'}).join("")+'</select><div class="actions"><button class="btn d" id="bkgo">Ripristina (sostituisce i dati attuali)</button></div>';
+      $("#bkgo").onclick=function(){var n=$("#bksel").value;
+        BK.leggi(n,true).then(function(t){var d=JSON.parse(t);if(typeof d!=="object"||!d||(!d.lavori&&!d.settori&&!d.att))throw 0;
+          if(!confirm("Ripristinare «"+n+"»? Sostituisce i dati attuali di questo dispositivo."))return;
+          localStorage.setItem(KEY,JSON.stringify(d));S=load();avviso("Ripristinato ✓");vistaAltro()}).catch(function(){alert("Non riesco a leggere questo backup.")})};
+    }).catch(function(e){if(e&&e.name==="AbortError")return;alert(e&&e.message==="permesso"?"Serve il permesso di leggere la cartella.":"Cartella non disponibile: scegline un'altra.")})};
+}
 function vistaAltro(){
   nav("altro");
   var mie=S.lavori.length;
+  var opz='<option value="tutte">Tutte le schede ('+lavori().length+')</option><option value="mie">Solo le mie schede ('+mie+')</option>'+settori().map(function(x){return'<option value="'+esc(x.id)+'">Settore: '+esc(x.nome)+'</option>'}).join("");
   app.innerHTML='<h1>Altro</h1><p class="sub">Le tue schede, i settori e gli elenchi sono salvati in questo dispositivo.</p>'+
-   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori e '+S.prep.length+' preparazioni e '+S.guide.length+' guide tue. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
-   '<div class="actions"><button class="btn p" id="exp">⬇ Esporta</button><label class="btn" style="cursor:pointer">⬆ Importa<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
+   '<div class="card"><h3 style="font-size:17px">Stampa ed esporta le lavorazioni</h3><p class="sub" style="margin:6px 0 8px">Crea un foglio da stampare (PDF) o un file Excel con attrezzatura, materiale e passaggi, più l\'elenco di quello che ti manca.</p>'+
+   '<label class="f" style="margin-top:0">Quali schede</label><select id="ambito">'+opz+'</select>'+
+   '<div class="actions"><button class="btn p" id="xpdf">🖨 PDF / Stampa</button><button class="btn" id="xxls">📊 Excel</button></div><p class="sub" style="margin:8px 0 0;font-size:12.5px">Per il PDF, nella finestra di stampa scegli «Salva come PDF».</p></div>'+
+   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Condividi le tue impostazioni</h3><p class="sub" style="margin:6px 0 8px">Esporta ciò che hai creato tu ('+mie+' schede, '+S.settori.length+' settori, '+S.prep.length+' preparazioni, '+S.guide.length+' guide, '+(S.extraAtt.length+S.extraMat.length)+' voci aggiunte) per darlo a un altro utente, e importa quello degli altri.</p>'+
+   '<label style="display:flex;gap:8px;align-items:center;margin:0 0 4px"><input type="checkbox" id="conp"> Includi anche l\'attrezzatura e i materiali che possiedo</label>'+
+   '<div class="actions"><button class="btn p" id="ejson">⬇ Esporta JSON</button><button class="btn p" id="emd">⬇ Esporta Markdown</button><label class="btn" style="cursor:pointer">⬆ Importa JSON o MD<input type="file" id="imp2" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" hidden></label></div>'+
+   '<p class="sub" style="margin:8px 0 0;font-size:12.5px">L\'importazione aggiunge al tuo archivio senza cancellare nulla.</p></div>'+
+   '<div class="card" style="margin-top:12px" id="bkcard"><h3 style="font-size:17px">Backup in una cartella</h3><div id="bkst" class="sub" style="margin:6px 0 8px">Controllo…</div>'+
+   '<div class="actions"><button class="btn" id="bkscegli">📁 Scegli cartella</button><button class="btn p" id="bkora">💾 Fai backup ora</button><button class="btn" id="bkrip">↩ Ripristina da cartella</button></div>'+
+   '<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="bkauto"> Backup automatico (una volta al giorno, quando apri l\'app)</label><div id="bklist"></div></div>'+
+   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Copia di sicurezza completa</h3><p class="sub" style="margin:6px 0 0">Salva tutto (anche le spunte) o ripristinalo su un altro dispositivo. Il ripristino <b>sostituisce</b> i dati attuali.</p>'+
+   '<div class="actions"><button class="btn" id="exp">⬇ Salva copia</button><label class="btn" style="cursor:pointer">⬆ Ripristina<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
    '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Installa l\'app</h3><p class="sub" style="margin:6px 0 0">Su telefono: menu del browser → «Aggiungi a schermata Home» (o «Installa app»). Dopo la prima apertura funziona anche senza rete.</p><div class="actions"><button class="btn" id="inst" hidden>Installa BricolApp</button></div></div>'+
-   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Informazioni</h3><p class="sub" style="margin:6px 0 0">Le schede di base sono scritte in forma originale sulla pratica comune del bricolage, con rimandi a Wikibooks, Wikipedia e Wikimedia Commons per approfondire. Per impianto elettrico, gas e struttura, nel dubbio chiama un professionista.</p></div>';
-  $("#exp").onclick=function(){
-    var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
-    a.href=URL.createObjectURL(b);a.download="bricolapp-"+new Date().toISOString().slice(0,10)+".json";a.click();
-  };
+   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Informazioni</h3><p class="sub" style="margin:6px 0 0">Le schede sono scritte in forma originale a partire dalla pratica comune del bricolage e verificate sulle norme correnti, ma servono come punto di partenza. Per impianto elettrico, gas e struttura, nel dubbio chiama un professionista.</p></div>';
+  $("#xpdf").onclick=function(){stampaLavori(listaPerAmbito($("#ambito").value),"BricolApp - lavorazioni")};
+  $("#xxls").onclick=function(){var v=$("#ambito").value;excelLavori(listaPerAmbito(v),v)};
+  $("#ejson").onclick=function(){esportaJson($("#conp").checked)};
+  $("#emd").onclick=function(){esportaMd($("#conp").checked)};
+  $("#imp2").onchange=function(e){var f=e.target.files[0];e.target.value="";if(f)importaFile(f)};
+  $("#exp").onclick=function(){scarica(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),"bricolapp-copia-"+oggi()+".json")};
   $("#imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{var d=JSON.parse(r.result);
       if(typeof d!=="object"||!d||(!d.lavori&&!d.settori&&!d.att))throw 0;
-      if(!confirm("Importare i dati? Sostituiscono quelli attuali di questo dispositivo."))return;
+      if(!confirm("Ripristinare la copia? Sostituisce i dati attuali di questo dispositivo."))return;
       localStorage.setItem(KEY,JSON.stringify(d));S=load();alert("Fatto.");vistaAltro();
     }catch(x){alert("File non valido.")}};r.readAsText(f)};
+  backupUi();
   if(window._inst){$("#inst").hidden=false;$("#inst").onclick=function(){window._inst.prompt();window._inst=null;$("#inst").hidden=true}}
 }
 function vistaCerca(t){
@@ -463,6 +614,7 @@ $("#q").addEventListener("keydown",function(e){if(e.key==="Enter"&&this.value.tr
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._inst=e});
 if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 route();
+if(window.BricolBackup)BricolBackup.auto(function(){return JSON.stringify(S,null,1)}).then(function(x){if(x&&!x.ok)avviso("Backup automatico non fatto: apri Altro e premi «Fai backup ora»");else if(x&&x.ok)avviso("Backup automatico salvato ✓")});
 })();
 </script>
 </body>
