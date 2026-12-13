@@ -264,6 +264,9 @@ Object.assign(window.BRICOL_PREP, {
   J["mu-2"] = ["malta","maltanp","fissativo"];
   J["mu-5"] = ["gesso","stucco","maltanp","cemento_rapido"];
   J["mu-4"] = ["pittura","fissativo","antimuffa"];
+  J["mu-6"] = ["malta","maltanp"];
+  J["mu-7"] = ["malta","maltanp"];
+  J["mu-8"] = ["maltanp","malta","stucco","fissativo"];
   J["fa-1"] = ["stuccolegno","cera"];
   J["va-4"] = ["ruggine"];
   J["au-1"] = ["refrigerante","lavavetri"];
