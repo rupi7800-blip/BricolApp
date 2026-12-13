@@ -4,11 +4,12 @@
    Le schede sono scritte in forma originale sulla pratica comune del bricolage;
    per ogni settore ci sono i rimandi alle fonti libere dove approfondire. */
 window.BRICOL_SETTORI = [
-  { id: "muratura",     nome: "Muratura",     icona: "🧱", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "intonaco stucco piastrelle muratura" },
+  { id: "muratura",     nome: "Muratura",     icona: "🧱", avviso: "Forni, camini, stufe in muratura e barbecue (anche piccoli) richiedono una pratica in Comune. Prima di costruire, chiedi all'ufficio tecnico del Comune: le informazioni sono gratuite e le regole cambiano da Comune a Comune.", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "intonaco stucco piastrelle muratura" },
   { id: "idraulica",    nome: "Idraulica",    icona: "🚰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "idraulica rubinetto sifone" },
   { id: "falegnameria", nome: "Falegnameria", icona: "🪚", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "falegnameria legno verniciatura" },
   { id: "serramenti",   nome: "Serramenti",   icona: "🪟", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "serramenti finestre persiane" },
   { id: "elettricita",  nome: "Elettricità",  icona: "💡", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "impianto elettrico presa interruttore" },
+  { id: "giardino",    nome: "Giardino",    icona: "🌳", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "giardino costruzioni muretto" },
   { id: "auto",         nome: "Auto",         icona: "🚗", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "manutenzione automobile" },
   { id: "varie",        nome: "Varie",        icona: "🧰", fonti: ["Wikibooks", "Wikipedia", "Wikimedia Commons"], cerca: "bricolage fai da te" }
 ];
@@ -218,3 +219,12 @@ window.BRICOL_LAVORI = [
   passi:["Misura la larghezza e segna l'altezza dei supporti: circa 10-15 cm sopra la finestra.","Controlla con la livella.","Fora, inserisci i tasselli e fissa i supporti.","Infila le tende e appoggia il bastone."],
   note:"Per tende pesanti, aggiungi un supporto centrale." }
 ];
+
+/* Voci di base che compaiono negli elenchi «Attrezzatura» e «Materiali» anche se nessuna scheda le usa ancora. */
+window.BRICOL_ATT_EXTRA = ["Rotella metrica","Filo a piombo","Scalpello a punta","Scalpello piatto","Mazzuolo","Cazzuolino","Piccone","Badile","Carriola","Betoniera","Pinza taglia-piastrelle","Frattazzo","Cazzuola","Secchio da edilizia","Setaccio"];
+window.BRICOL_MAT_EXTRA = ["Cemento","Cemento a presa rapida","Calce idrata","Calce idraulica","Grassello di calce","Sabbia","Ghiaia","Pietrisco","Gesso","Argilla espansa (leca)","Mattoni","Mattoni refrattari","Catramina","Colla vinilica","Silicone"];
+
+/* Avvisi che compaiono accanto a un materiale negli elenchi e nelle schede (chiave: nome in minuscolo). */
+window.BRICOL_AVVISI_MAT = {
+  "catramina": "Prodotto al catrame: usa guanti e ambiente arieggiato e leggi la scheda di sicurezza. Oggi esistono anche guaine e vernici bituminose a freddo."
+};
