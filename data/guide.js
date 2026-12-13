@@ -242,4 +242,67 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 - Troppo grassello fa «ragnatele» (piccole fessure da ritiro): rispetta le dosi
 
 > Guanti e occhiali sempre: cemento e calce sono caustici e irritano pelle e occhi.` }
+,
+{ id: "mu-g6", settore: "muratura", titolo: "Strutture in cemento armato: cosa c'è da sapere",
+  testo: `Le fondazioni sono l'elemento principale di una costruzione: sorreggono l'edificio e ne distribuiscono il peso sul terreno. Oggi si fanno quasi sempre in cemento armato, cioè calcestruzzo con dentro barre d'acciaio: il calcestruzzo resiste alla compressione, l'acciaio alla trazione.
+
+# Il lavoro sulle strutture non è bricolage
+- Fondazioni, pilastri, travi e solai sono elementi portanti: vanno progettati e calcolati da un tecnico abilitato (ingegnere, architetto, geometra nei limiti di legge) e realizzati con un'impresa.
+- Servono titolo edilizio, deposito strutturale e collaudo, secondo le norme tecniche per le costruzioni in vigore.
+- Il fai da te riguarda semmai piccole opere non strutturali: un cordolo di un muretto in giardino, un massetto, un riempimento. Anche in questi casi, informati sulle regole del tuo Comune.
+
+# Come si conserva nel tempo
+- Il ferro dentro il calcestruzzo è protetto dalla basicità del cemento, ma solo se è coperto da uno strato sufficiente di calcestruzzo compatto, il copriferro.
+- Con gli anni l'anidride carbonica dell'aria (carbonatazione) e i cloruri (sali antighiaccio, ambiente marino) fanno perdere la protezione: l'acciaio arrugginisce, aumenta di volume e fa saltare il copriferro. Si vedono macchie di ruggine, fessure e distacchi con i ferri a vista.
+- Cause frequenti: copriferro troppo sottile, calcestruzzo poroso o con troppa acqua, infiltrazioni d'acqua.
+- Cosa fare: se vedi i ferri a vista in elementi portanti, non limitarti a ritoccare con la malta: chiama un tecnico. Per piccoli distacchi non strutturali si pulisce il ferro dalla ruggine, si tratta con un passivante e si ripristina con malta da ripristino adatta.
+
+# Gli additivi del calcestruzzo
+- Si aggiungono per rendere l'impasto più lavorabile con meno acqua, per rallentare o accelerare la presa, per resistere al gelo o ottenere altre prestazioni.
+- Non servono a far degradare l'opera: un calcestruzzo ben progettato e posato dura molti decenni. Un impasto con troppa acqua, invece, rende meno e si fessura di più.
+- Il calcestruzzo è poroso: assorbe umidità e isola poco dal caldo e dal freddo. Per questo si aggiungono isolanti, per esempio il cappotto.
+
+# Ambiente e scelte
+- La produzione del cemento consuma molta energia ed emette anidride carbonica: è una delle ragioni per usarne solo quanto serve. Nelle costruzioni leggere esistono alternative (legno, muratura in laterizio, blocchi isolanti).
+- Calcestruzzo in cantiere o preconfezionato: il preconfezionato di impianto è più controllato e ha una classe di resistenza certificata. Confezionarlo in cantiere va bene per piccole quantità non strutturali, ma la qualità dipende da dosi e cura.
+- Barre in acciaio inossidabile (austenitico) esistono e si usano in casi particolari, per esempio in ambienti molto aggressivi: costano molto di più e non sono necessarie per un'abitazione normale.
+- Il rumore può passare attraverso le strutture rigide: per attenuarlo servono giunti elastici e pavimenti galleggianti, decisi in fase di progetto.
+
+# Cose che non reggono
+- Si sente dire che l'acciaio del cemento armato "schermi" i campi naturali, concentri ioni o alteri certe reti di linee ("reticolo di Hartmann", "rete di Curry"). Per queste idee non c'è dimostrazione scientifica: non fondare scelte costruttive su di esse.
+- Una buona messa a terra delle armature è invece utile per la sicurezza elettrica e per la protezione dai fulmini: la progetta e certifica un elettricista abilitato.
+- La bussola devia vicino al ferro, ma questo non significa che l'edificio faccia male a chi ci abita.
+
+> Per ogni dubbio su fessure, cedimenti o ferri a vista in elementi portanti, ferma i lavori e chiedi un parere a un tecnico.` }
+,
+{ id: "mu-g7", settore: "muratura", titolo: "Murature portanti: laterizio e terra cruda",
+  testo: `Le murature portanti reggono il peso dell'edificio. Chi costruisce o ristruttura sceglie i materiali anche per comfort, durata e consumi, non solo per il prezzo. Come per le strutture in cemento armato, la progettazione e il calcolo spettano a un tecnico abilitato; qui trovi le nozioni per capire e dialogare con chi progetta.
+
+# Le qualità da confrontare
+- Permeabilità al vapore e traspirabilità: la parete deve lasciar uscire l'umidità prodotta in casa senza lasciarsi attraversare dall'acqua di pioggia.
+- Isolamento termico e inerzia termica (capacità di accumulare calore e restituirlo lentamente, utile contro il caldo estivo).
+- Resistenza meccanica, peso, resistenza al fuoco, isolamento acustico.
+- Costo, durata, facilità di posa e riciclabilità.
+- La trasmittanza termica (U) misura quanto calore passa attraverso un metro quadrato di parete per ogni grado di differenza tra dentro e fuori: si esprime in W/m²K. Più è bassa, meglio la parete isola. I limiti da rispettare cambiano con zona climatica e tipo di intervento: chiedili al tecnico.
+
+# I laterizi (mattoni in argilla cotta)
+- Possono servire per muri pieni, tamponamenti, tramezzi, anche con intercapedine.
+- Per ridurre peso e migliorare l'isolamento esistono i laterizi forati e porizzati: l'argilla viene impastata con un materiale che brucia in cottura e lascia piccole cavità.
+- Come agente alleggerente si usano segatura di legno, pula di riso, perlite o sferette di polistirolo. Il polistirolo brucia in cottura e può lasciare residui; per chi vuole ridurre questo aspetto, sono preferibili i blocchi porizzati con materiali di origine naturale. Chiedi al produttore le dichiarazioni di prestazione e le certificazioni ambientali.
+- I blocchi "a T" (tipo Trieste) permettono di fare pareti di spessore diverso con posa sfalsata, che riduce i ponti termici (punti dove il calore passa più facilmente).
+- Nelle murature portanti i fori vanno disposti nella direzione dei carichi verticali.
+- I giunti di malta orizzontali e verticali, e le zone di appoggio, sono le parti dove si perde più calore: si usano malte termiche o giunti sottili, secondo il blocco.
+
+# La terra cruda
+- Adobe: mattoni di argilla, sabbia e paglia, essiccati al sole. Pisé: terra battuta in casseri. Esistono anche blocchi industriali di terra cruda alleggerita.
+- Vantaggi: grande massa termica, ottimo assorbimento dell'umidità, buona fonoassorbenza, riciclabile.
+- Limiti: teme l'acqua, quindi servono basamento in pietra o mattoni cotti pieni, tetto con gronda ampia e protezione dall'umidità. In Italia la terra cruda strutturale è poco diffusa e richiede un tecnico esperto. Per costruire con questo materiale informati bene sulle regole del tuo Comune e sulle normative antisismiche.
+- Per tramezzi e murature interne non portanti, i blocchi in terra cruda sono più semplici da usare, anche a vista o con intonaco di terra.
+
+# Cosa fare in pratica
+- Scegli i materiali in base a clima, esposizione e uso della casa.
+- Un buon isolamento si ottiene combinando muratura e isolante, ad esempio un cappotto esterno; evita ponti termici a ogni giunzione.
+- Per il resto, affidati a un progettista e a un'impresa di fiducia.
+
+> Per la parte strutturale e per i valori di legge su isolamento termico serve sempre un tecnico: ogni costruzione è un caso a sé.` }
 ];
