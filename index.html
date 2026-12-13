@@ -91,6 +91,11 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--sage)}
+.hero{background:linear-gradient(135deg,var(--forest),#4f6b4a);color:#fff;border-radius:var(--r);padding:22px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.hero h1{color:#fff;font-size:27px;margin:0 0 6px}.hero p{margin:0 0 14px;opacity:.92}
+.hero-s{display:block;max-width:none}.hero-s input{color:var(--ink);padding:11px 0}
+.hh{font-size:20px;margin:24px 0 10px;color:var(--forest)}
+.home-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 @media(max-width:560px){.logo span{display:none}h1{font-size:24px}}
 @media print{header,nav,.fab,.actions,.back{display:none}body{background:#fff}}
 </style>
@@ -143,7 +148,7 @@ function ho(tipo,nome){return !!S[tipo][norm(nome)]}
 /* ---------- viste ---------- */
 function setFab(txt,href){var f=$("#fab");if(!txt){f.style.display="none";return}f.style.display="";f.textContent=txt;f.setAttribute("href",href)}
 function nav(sel){
-  var v=[["#/","Settori","lavori"],["#/preparazioni","Preparazioni","prep"],["#/attrezzi","Attrezzatura","att"],["#/materiali","Materiali","mat"],["#/altro","Altro","altro"]];
+  var v=[["#/","Home","home"],["#/settori","Settori","lavori"],["#/preparazioni","Preparazioni","prep"],["#/attrezzi","Attrezzatura","att"],["#/materiali","Materiali","mat"],["#/altro","Altro","altro"]];
   $("#nav").innerHTML=v.map(function(x){return '<a href="'+x[0]+'"'+(sel===x[2]?' class="on"':"")+'>'+x[1]+'</a>'}).join("");
 }
 function chipsLavoro(l){
@@ -154,6 +159,28 @@ function chipsLavoro(l){
 }
 function schedaLista(l){
   return '<a class="card job" href="#/lavoro/'+esc(l.id)+'"><h3>'+esc(l.titolo)+(isMine(l)?' <span class="chip">mia</span>':'')+'</h3><div class="chips">'+chipsLavoro(l)+'</div></a>';
+}
+function vistaHome(){
+  nav("home");
+  var L=lavori(),G=allGuide(),P=window.BRICOL_PREP?Object.keys(window.BRICOL_PREP).length+S.prep.length:0;
+  var nAtt=elenco("att").filter(function(a){return ho("att",a)}).length,nMat=elenco("mat").filter(function(a){return ho("mat",a)}).length;
+  var h='<section class="hero"><h1>Ciao! Cosa vuoi sistemare oggi?</h1><p>Schede passo-passo per i lavori di casa: difficoltà, tempi, attrezzatura e materiali sempre in chiaro.</p>'+
+    '<form id="hq" class="hsearch hero-s"><input type="search" id="hqi" placeholder="Cerca un lavoro o una ricetta…" aria-label="Cerca"></form></section>';
+  h+='<div class="grid home-grid">'+
+    '<a class="card sec" href="#/settori"><div class="ic">🧰</div><h3>Settori</h3><small>'+L.length+' lavori in '+settori().length+' settori</small></a>'+
+    '<a class="card sec" href="#/preparazioni"><div class="ic">🧪</div><h3>Preparazioni</h3><small>'+P+' ricette e impasti</small></a>'+
+    '<a class="card sec" href="#/attrezzi"><div class="ic">🔨</div><h3>Attrezzatura</h3><small>Ne hai '+nAtt+' su '+elenco("att").length+'</small></a>'+
+    '<a class="card sec" href="#/materiali"><div class="ic">📦</div><h3>Materiali</h3><small>Ne hai '+nMat+' su '+elenco("mat").length+'</small></a></div>';
+  var pronti=L.filter(function(l){var t=(l.attrezzi||[]).length+(l.materiali||[]).length;return t&&(l.attrezzi||[]).concat(l.materiali||[]).every(function(x){return ho("att",x)||ho("mat",x)})});
+  var facili=L.filter(function(l){return l.diff===1}).slice(0,4);
+  h+='<h2 class="hh">'+(pronti.length?'Puoi farli subito con quello che hai':'Per cominciare: lavori facili')+'</h2><div class="list">'+
+    (pronti.length?pronti.slice(0,4):facili).map(schedaLista).join("")+'</div>';
+  var mine=L.filter(isMine);
+  if(mine.length)h+='<h2 class="hh">Le tue schede</h2><div class="list">'+mine.slice(0,4).map(schedaLista).join("")+'</div>';
+  h+='<h2 class="hh">Nozioni di base</h2><div class="list">'+G.slice(0,5).map(function(g){return '<a class="card job" href="#/guida/'+esc(g.id)+'"><h3>📖 '+esc(g.titolo)+'</h3></a>'}).join("")+'</div>';
+  h+='<div class="note">💡 Spunta in «Attrezzatura» e «Materiali» ciò che possiedi: ogni scheda ti dirà subito cosa ti manca. Prima di lavori che cambiano muri, impianti o facciate, chiedi all\'ufficio tecnico del Comune.</div>';
+  app.innerHTML=h;
+  $("#hq").onsubmit=function(e){e.preventDefault();var v=$("#hqi").value.trim();if(v)location.hash="#/cerca/"+encodeURIComponent(v)};
 }
 function vistaSettori(){
   nav("lavori");
@@ -174,7 +201,7 @@ var filtro=0;
 function vistaSettore(id){
   var s=settore(id);if(!s)return nonTrovato();nav("lavori");
   var ls=lavori().filter(function(l){return l.settore===id&&(!filtro||l.diff===filtro)});
-  var h='<a class="back" href="#/">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>'+(s.avviso?'<div class="note" style="margin:6px 0 14px">⚠️ '+esc(s.avviso)+'</div>':"");
+  var h='<a class="back" href="#/settori">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>'+(s.avviso?'<div class="note" style="margin:6px 0 14px">⚠️ '+esc(s.avviso)+'</div>':"");
   h+='<div class="filters">'+[[0,"Tutti"],[1,"Facili"],[2,"Medi"],[3,"Impegnativi"]].map(function(f){return '<button data-f="'+f[0]+'"'+(filtro===f[0]?' class="on"':"")+'>'+f[1]+'</button>'}).join("")+'</div>';
   var gs=allGuide().filter(function(g){return g.settore===id});
   if(gs.length)h+='<h3 class="pgroup" style="margin-top:4px">Guide</h3><div class="list" style="margin-bottom:6px">'+gs.map(guidaRiga).join("")+'</div><h3 class="pgroup">Lavori</h3>';
@@ -187,7 +214,7 @@ function vistaSettore(id){
   var d=$("#delsec");if(d)d.onclick=function(){
     var n=lavori().filter(function(l){return l.settore===id}).length;
     if(!confirm("Eliminare il settore"+(n?" e le sue "+n+" schede":"")+"?"))return;
-    S.settori=S.settori.filter(function(x){return x.id!==id});S.lavori=S.lavori.filter(function(l){return l.settore!==id});save();location.hash="#/";
+    S.settori=S.settori.filter(function(x){return x.id!==id});S.lavori=S.lavori.filter(function(l){return l.settore!==id});save();location.hash="#/settori";
   };
 }
 function fontiHtml(s){
@@ -406,7 +433,7 @@ function vistaCerca(t){
     (ps.length?'<h3 class="pgroup">Preparazioni</h3><div class="list">'+ps.map(prepRiga).join("")+'</div>':"")+
     (!ls.length&&!ps.length&&!gl.length?'<div class="empty">Nessun risultato.</div>':"");
 }
-function nonTrovato(){nav("");app.innerHTML='<div class="empty">Pagina non trovata. <a href="#/">Torna ai settori</a></div>'}
+function nonTrovato(){nav("");app.innerHTML='<div class="empty">Pagina non trovata. <a href="#/">Torna alla home</a></div>'}
 
 /* ---------- router ---------- */
 function route(){
@@ -414,7 +441,8 @@ function route(){
   var h=location.hash.replace(/^#/,"")||"/",qs="";
   if(h.indexOf("?")>=0){qs=h.split("?")[1];h=h.split("?")[0]}
   var p=h.split("/").filter(Boolean);
-  if(!p.length)vistaSettori();
+  if(!p.length)vistaHome();
+  else if(p[0]==="settori")vistaSettori();
   else if(p[0]==="settore")vistaSettore(p[1]);
   else if(p[0]==="lavoro")vistaLavoro(p[1]);
   else if(p[0]==="preparazioni")vistaPreparazioni();
