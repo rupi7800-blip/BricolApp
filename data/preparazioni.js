@@ -31,6 +31,13 @@ window.BRICOL_PREP = {
     passi: ["Versa l'acqua e aggiungi la polvere mescolando.", "Mescola 2–3 minuti, lascia riposare 5 minuti e rimescola.", "Deve avere la consistenza di un dentifricio denso.", "Stendilo con la spatola di gomma in diagonale rispetto alle fughe.", "Dopo 10–20 minuti pulisci con una spugna appena umida, in cerchio."],
     nota: "Usa acqua pulita e la stessa quantità per ogni impasto: dosi diverse danno colori diversi sulla fuga."
   },
+  pitturacalce: {
+    nome: "Pittura a calce (latte di calce)",
+    quanto: "Esempio: circa 5 L di pittura",
+    ingredienti: ["circa 1 kg di grassello di calce (o calce idrata per edilizia)", "circa 4 L di acqua pulita", "Pigmenti minerali per calce (facoltativi, max. circa 10 %)", "Facoltativo, per renderla più resistente: un cucchiaio di olio di lino cotto o un bicchiere di latte scremato"],
+    passi: ["Indossa guanti, occhiali e mascherina: la calce è irritante e corrosiva per pelle e occhi.", "Versa il grassello in un secchio e aggiungi l'acqua poco alla volta, mescolando, fino a ottenere un liquido molto fluido, simile al latte.", "Se vuoi colorarla, sciogli prima i pigmenti in poca acqua e uniscili; la tinta si schiarisce molto asciugando, prova sempre su un campione.", "Filtra con una calza o un colino per togliere i grumi.", "Mescola spesso mentre lavori: la calce tende a depositarsi sul fondo."],
+    nota: "Si stende in più mani molto diluite (tre su intonaco nuovo, due su intonaco vecchio), incrociando le pennellate. Non è adatta su gesso, metallo, legno, vetro, né su pareti già dipinte con pittura sintetica, a olio o ai silicati. Lava i pennelli subito con acqua e sapone."
+  },
   pittura: {
     nome: "Diluizione della pittura murale all'acqua",
     quanto: "Esempio: 2,5 L di pittura",
@@ -251,7 +258,7 @@ Object.assign(window.BRICOL_PREP, {
 (function(){
   var C = {
     malta:"Muratura", maltanp:"Muratura", stucco:"Muratura", colla:"Muratura", fuga:"Muratura", gesso:"Muratura", boiacca:"Muratura", calcestruzzo:"Muratura", cemento_rapido:"Muratura",
-    pittura:"Pitture e vernici", latte:"Pitture e vernici", fissativo:"Pitture e vernici",
+    pittura:"Pitture e vernici", pitturacalce:"Pitture e vernici", latte:"Pitture e vernici", fissativo:"Pitture e vernici",
     stuccolegno:"Legno", cera:"Legno", gommalacca:"Legno",
     colla_farina:"Colle e resine", epossidica:"Colle e resine",
     bicarbonato:"Idraulica e pulizia", calcare:"Idraulica e pulizia", sapone:"Idraulica e pulizia", antimuffa:"Idraulica e pulizia", sgrassante:"Idraulica e pulizia", ruggine:"Idraulica e pulizia", vetri:"Idraulica e pulizia",
@@ -265,6 +272,7 @@ Object.assign(window.BRICOL_PREP, {
   J["mu-5"] = ["gesso","stucco","maltanp","cemento_rapido"];
   J["mu-4"] = ["pittura","fissativo","antimuffa"];
   J["mu-17"] = ["stucco","fissativo","pittura"];
+  J["mu-21"] = ["pitturacalce"];
   J["mu-1"] = ["stucco","maltanp"];
   J["mu-9"] = ["maltanp","stucco"];
   J["mu-6"] = ["malta","maltanp"];
