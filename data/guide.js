@@ -393,183 +393,182 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 
 > Il tetto è una delle parti più importanti e pericolose della casa: per progettare, sostituire o riparare la copertura rivolgiti a un tecnico e a un'impresa qualificata.` }
 ,
-{ id: "mu-g10", settore: "muratura", titolo: "Il camino: le parti e dove collocarlo",
-  testo: `Un camino a legna è un impianto con rischi di incendio e di intossicazione da fumo e monossido di carbonio. Questa guida serve a capire come è fatto e a parlare con tecnico e installatore, non a sostituirli. Per ogni camino o stufa servono un progetto, un'installazione a regola d'arte e la dichiarazione di conformità; la pratica e le regole locali si chiedono all'ufficio tecnico del proprio Comune.
+{ id: "mu-g10", settore: "muratura", titolo: "Camini e stufe oggi: i tipi di apparecchio",
+  testo: `Il vecchio camino aperto, dove la legna brucia a vista e quasi tutto il calore esce dalla canna, oggi si costruisce ormai raramente: rende poco, inquina molto, consuma tanta aria e in diverse zone ha limiti per i nuovi impianti. Si installano soprattutto apparecchi a focolare chiuso, certificati e con rendimento alto. Questa guida ti aiuta a scegliere e a dialogare con progettista e installatore; non sostituisce né l'uno né l'altro.
 
-# Le parti essenziali
-- Focolare: la camera dove brucia la legna. Pareti e pavimento vanno realizzati con materiali refrattari, cioè che resistono alle alte temperature (mattoncini refrattari legati con malta refrattaria, oppure moduli prefabbricati)
-- Piedritti: i montanti laterali, in mattoni, muratura, pietra o marmo. Sporgono dal muro di qualche decina di centimetri e di solito reggono l'architrave
-- Architrave: la trave in alto sopra la bocca del focolare, in legno, pietra o marmo. Il legno vicino al fuoco va protetto e tenuto a distanza di sicurezza
-- Cappa: la parte a tronco di piramide che raccoglie i fumi. Può essere prefabbricata o costruita in muratura leggera
-- Gola (parte di raccordo tra focolare e canna): spesso con un registro o serranda per regolare il passaggio
-- Canna fumaria e comignolo: portano i fumi fuori dal tetto
-- Griglia per le ceneri e cassetto di raccolta sotto il focolare: utile ma con fori non troppo larghi, preferibilmente in ghisa, perché i tizzoni non cadano
-- Basamento e pavimento davanti al focolare in materiale incombustibile, che protegga dalle braci
+# Gli apparecchi di oggi
+- Inserto o caminetto a focolare chiuso: un focolare prefabbricato in acciaio o ghisa con sportello in vetro ceramico, che si incassa in un rivestimento in muratura o in cartongesso. Mantiene la vista del fuoco, ma controlla l'aria e rende molto di più di un camino aperto
+- Termocamino: come l'inserto, ma scalda anche acqua per termosifoni o impianto a pavimento. Richiede un progetto idraulico e un impianto compatibile
+- Stufa a legna: apparecchio indipendente in ghisa, acciaio o ceramica, con vetro e regolazione dell'aria. Si collega alla canna con un tubo di raccordo
+- Stufa a pellet: brucia piccoli cilindri di legno pressato, alimentati da una coclea e regolati da una scheda elettronica. Ha un ventilatore per i fumi e richiede corrente elettrica. Può anche essere canalizzata e distribuire aria calda in altre stanze
+- Termostufa: stufa a legna o pellet che scalda anche l'acqua dell'impianto
+- Stufa a massa o in maiolica: accumula il calore in una grande massa e lo restituisce lentamente (vedi la guida dedicata)
+- Cucina economica a legna: per cuocere e scaldare
+- Caldaie a biomasse: per riscaldare tutta la casa, in genere con locale tecnico e pratica specifica
+
+# Il camino aperto
+- Resta in molte case antiche e a volte si ripara
+- Rende poco, di solito attorno a un decimo o a un quinto del calore prodotto, e per bruciare consuma grandi quantità di aria della stanza
+- Per modernizzarlo si può installare un inserto a focolare chiuso nella cavità esistente: serve un tecnico che verifichi la canna, di solito da intubare con un condotto adatto
+
+# Rendimento e comfort
+- Un apparecchio chiuso moderno rende in genere molto di più di un camino aperto, con consumi di legna ridotti
+- La potenza va scelta in base al volume da scaldare e all'isolamento della casa: un apparecchio troppo potente brucia male, si sporca e surriscalda la stanza
+- Pellet e legna sono combustibili diversi: il pellet è comodo e programmabile, ma serve corrente elettrica e manutenzione ordinaria; la legna è più economica se la procuri tu ma richiede carica manuale e spazio per stagionare
+
+# Certificazioni e regole
+- Gli apparecchi devono avere marcatura CE, dichiarazione di prestazione e le prove secondo la norma europea di prodotto (per esempio per stufe a legna, inserti e stufe a pellet)
+- La classe ambientale (da 1 a 5 stelle) è indicata nel certificato dell'apparecchio e conta per le regole locali sull'uso
+- L'installazione di apparecchi fino a 35 kW segue la norma UNI 10683 e va eseguita da un installatore abilitato, che rilascia la dichiarazione di conformità (DM 37/2008)
+- Richieste e pratiche: rivolgiti all'ufficio tecnico del proprio Comune; per incentivi e regole ambientali controlla anche quelle della propria Regione
 
 # Dove collocarlo
-- La posizione migliore è nella parte più interna del locale, vicino al muro di colmo (la parete più alta del tetto), in modo che la canna sia il più possibile verticale, corta e dentro la casa
-- Si può collocare anche su una parete perimetrale, ma servono isolamento e spessore adeguati: la canna in una parete fredda raffredda i fumi e peggiora il tiraggio
-- Nella parete divisoria tra due locali è possibile, se la canna è raggiungibile
-- L'aria necessaria alla combustione deve arrivare dall'esterno attraverso una presa d'aria dedicata, anche nel caso di un locale di servizio vicino (lavanderia, locale caldaia): serve però una soluzione progettata, perché l'apparecchio non deve togliere aria ad altri impianti a combustione
-- In una stessa abitazione ogni apparecchio ha la propria canna fumaria indipendente
+- In un locale adatto, con pavimento e pareti vicini protetti da materiali incombustibili e distanze dai materiali combustibili (travi, mobili, rivestimenti in legno) indicate dal costruttore
+- La posizione migliore è al centro o vicino a una parete interna, con la canna il più possibile verticale e dentro la casa, per un buon tiraggio e meno dispersioni
+- Verifica che il solaio regga il peso, soprattutto per stufe a massa e termocamini
+- Ogni apparecchio ha la propria canna fumaria indipendente
 
-# Cosa serve per una buona installazione
-- Distanza dalle pareti e dai materiali combustibili (travi, mobili, rivestimenti in legno) indicata dal costruttore e dalla norma di installazione
-- Muri e solai attorno al focolare protetti con materiali incombustibili
-- Un tecnico verifica la portata del solaio e la distanza dalla copertura
-- Rilievo e progetto del percorso della canna dal focolare al tetto
+> Fiamme, braci e fumi sono pericolosi: non installare da solo un apparecchio o una canna fumaria. Servono un progetto e un installatore abilitato; per le pratiche rivolgiti all'ufficio tecnico del proprio Comune.` },
+{ id: "mu-g11", settore: "muratura", titolo: "Canna fumaria e comignolo: soluzioni moderne",
+  testo: `La canna fumaria porta all'esterno i fumi della combustione. Una canna sbagliata o sporca compromette il tiraggio, fa condensa, può prendere fuoco e mette a rischio chi abita in casa. Qui trovi i principi generali e le soluzioni correnti.
 
-> Fiamme, braci e fumi sono pericolosi: non realizzare da solo un camino o una canna fumaria senza progetto e installatore abilitato. Rivolgiti all'ufficio tecnico del proprio Comune per le pratiche.` },
-{ id: "mu-g11", settore: "muratura", titolo: "La canna fumaria e il comignolo",
-  testo: `La canna fumaria porta i fumi all'esterno per effetto del tiraggio: i gas caldi sono più leggeri dell'aria e salgono, richiamando aria fresca verso il fuoco. Il comignolo li disperde e protegge dalla pioggia e dal vento.
+# Che tipo di canna
+- Canna in acciaio inox a doppia parete isolata: la soluzione più comune oggi, per nuove canne esterne o interne. L'isolamento mantiene calda la canna e riduce la condensa
+- Canna in ceramica o refrattario con isolante e mantello esterno: robusta e durevole, usata anche in nuove costruzioni
+- Intubamento (relining) di una vecchia canna in muratura: dentro la canna esistente si inserisce un condotto in inox o altro materiale adatto. Spesso è necessario quando si collega un apparecchio moderno, perché la vecchia canna è sovradimensionata, sporca o non a tenuta
+- Mai tubi in materiali non adatti: PVC, alluminio, lamiera zincata per i fumi della legna non vanno bene
+- Sezione circolare di solito: dà il miglior tiraggio
 
-# Come deve essere la canna fumaria
-- Realizzata con materiali adatti alle alte temperature, resistenti alla corrosione e impermeabili ai gas: refrattari, inox, elementi in conglomerato cementizio, o altri sistemi certificati
-- Sezione circolare, la migliore per il tiraggio e per le minori dispersioni; accettabili la quadrata e la rettangolare con lati non troppo diversi
-- Il più possibile dritta e verticale: senza strozzature, gomiti, cambi di sezione. Se sono inevitabili, vanno limitati e progettati
-- Autoportante e indipendente rispetto alla parete, accostata al muro: soluzioni in cui è "affogata" nella muratura sono sconsigliate perché difficili da ispezionare e da riparare
-- Un solo apparecchio per canna: non collegarvi altri camini, stufe o caldaie
-- Isolata, soprattutto se passa all'esterno o in locali freddi, per evitare che i fumi si raffreddino (peggiorando il tiraggio e favorendo condense e fuliggine)
-- Con una camera di ispezione e uno sportello di pulizia alla base
-- Il raccordo tra apparecchio e canna, se serve, è in acciaio inox senza tratti orizzontali lunghi né inclinazioni eccessive (di solito non oltre 45° dalla verticale)
+# Il dimensionamento
+- La sezione e l'altezza giuste dipendono dall'apparecchio (potenza, temperatura e portata dei fumi), dall'altezza della canna e dall'altitudine
+- Il costruttore indica nel manuale il diametro del raccordo e della canna e la depressione minima richiesta
+- Il calcolo di verifica si fa con la norma europea sul dimensionamento dei camini (UNI EN 13384); lo esegue chi progetta o installa
+- Una canna troppo grande raffredda i fumi e li fa rientrare; una troppo piccola non basta a scaricarli
 
-# La sezione giusta
-- Se è troppo grande i fumi si raffreddano, rallentano e possono rientrare nella stanza; se è troppo piccola l'aria non scorre a sufficienza
-- Dipende da altezza della canna (più è alta, più tiraggio c'è), altitudine (a quota maggiore serve più sezione), potenza e consumo di legna dell'apparecchio
-- Regola pratica per i camini aperti tradizionali: la sezione della canna è circa un decimo dell'area dell'apertura del focolare. A titolo d'esempio, per una bocca di circa 60 x 50 cm si usa una canna circolare di circa 25 cm di diametro
-- Il calcolo corretto lo fa un progettista con la norma europea sul dimensionamento dei camini (UNI EN 13384) o chi installa l'apparecchio
+# Come deve essere realizzata
+- Il più possibile dritta e verticale, con poche curve; sono accettate poche deviazioni a 45° o meno, e tratti orizzontali molto brevi
+- Un solo apparecchio per canna: non collegare altri apparecchi
+- Autoportante e distanziata dalle strutture combustibili secondo le indicazioni del produttore, con attraversamenti dei solai in sicurezza
+- Con camera di raccolta e sportello di ispezione alla base per pulizia e controllo
+- Pellet: la canna è obbligatoria; lo scarico dei fumi a parete non è ammesso dalle norme di installazione per questi apparecchi
+- Apparecchi a pellet e a biomassa hanno requisiti di tenuta specifici: chiedi all'installatore
 
 # Il comignolo
-- Serve una sola canna fumaria, ben isolata nel tratto che sporge dal tetto
-- Deve avere una sezione utile di uscita di almeno il doppio della sezione della canna, impedire l'ingresso di pioggia e neve e garantire lo scarico con vento da ogni direzione
-- Deve sporgere abbastanza dal tetto e dagli ostacoli vicini (colmo, muri, alberi, edifici più alti): la quota di sbocco si calcola secondo la norma di installazione e varia con la distanza dal colmo e l'inclinazione del tetto. Come ordine di grandezza almeno 50 cm oltre il colmo, ma il valore corretto lo stabilisce il progettista
-- Il comignolo antivento ha profili che fanno uscire i fumi anche con vento forte; il comignolo con tappi e fori (a "bocche") è una soluzione tradizionale
+- Deve evitare l'ingresso di pioggia e neve e favorire lo scarico anche con vento
+- Deve sporgere oltre il tetto e fuori dalla zona di riflusso: la quota di sbocco dipende dalla norma di installazione, dall'inclinazione e dalla distanza dal colmo. Come ordine di grandezza almeno 50 cm oltre il colmo, ma il valore giusto lo stabilisce il progettista; evita ostacoli vicini (alberi, edifici più alti)
+- Il comignolo antivento ha profili che migliorano lo scarico
+- Cappelli, terminali e aspiratori si scelgono con il costruttore: gli aspiratori elettrici sono ammessi solo se previsti dal costruttore dell'apparecchio
 
-# Interventi sul comignolo per vento
-- Cappello fisso o girevole (mirra)
-- Fumaioli che restringendosi aumentano la velocità di uscita
-- Modifica del comignolo con aperture più piccole sui lati esposti al vento
-- Aspiratore elettrico sul comignolo (elettroaspiratore): si installa solo se il costruttore dell'apparecchio e un tecnico lo ammettono
-- Le soluzioni artigianali con tubi di lamiera improvvisati non sono consigliabili: meglio un comignolo certificato
+# Manutenzione e sicurezza
+- Pulizia e controllo periodico da parte di uno spazzacamino o un tecnico abilitato, di norma almeno una volta l'anno; più spesso se si usa molto la legna
+- Controlla che non ci siano nidi, foglie o ostruzioni al comignolo, soprattutto dopo un lungo periodo di inattività
+- Pulisci solo con la canna fredda e l'apparecchio spento
+- Un incendio di canna fumaria è molto pericoloso: in caso di fiamme o rumore di fuoco nella canna chiama subito i Vigili del Fuoco
+- Rilevatore di monossido di carbonio sempre presente nelle stanze con apparecchi a combustione
 
-# Manutenzione
-- Fai controllare e pulire canna e camino da uno spazzacamino o un tecnico abilitato, di norma almeno una volta l'anno (più spesso se si usa molto)
-- Controlla periodicamente che uccelli o nidi non ostruiscano il comignolo, soprattutto dopo lunghi periodi senza uso
-- La fuliggine accumulata può incendiarsi: un incendio di canna fumaria è molto pericoloso
-- Installa un rilevatore di monossido di carbonio
+> Per nuove canne, intubamenti o modifiche rivolgiti a un installatore o a un tecnico abilitato e all'ufficio tecnico del proprio Comune.` },
+{ id: "mu-g12", settore: "muratura", titolo: "Il tiraggio di stufe e camini moderni",
+  testo: `Il tiraggio è la spinta che porta i fumi su per la canna. Negli apparecchi chiusi di oggi dipende da canna, aria disponibile, temperatura e regolazione, ed è molto più controllato che nei camini aperti.
 
-> Per una canna nuova o per modificare quella esistente servono un tecnico e un installatore abilitato (rilascia la dichiarazione di conformità, DM 37/2008). Per le regole locali rivolgiti all'ufficio tecnico del proprio Comune.` },
-{ id: "mu-g12", settore: "muratura", titolo: "Il tiraggio: aria, rimedi e regole di base",
-  testo: `Un camino non deve mai far uscire fumo in casa: se succede, c'è un errore di progettazione o di funzionamento. Il tiraggio dipende da canna, focolare, aria disponibile, vento e temperatura.
+# Tiraggio naturale e tiraggio forzato
+- Apparecchi a legna (stufe, inserti, termocamini): di norma tiraggio naturale. I fumi caldi, più leggeri dell'aria, salgono e creano una depressione in canna che richiama l'aria nel focolare. Servono canna adatta, abbastanza altezza e fumi caldi
+- Stufe a pellet: hanno un ventilatore che estrae i fumi e uno che soffia l'aria. Il tiraggio è in gran parte forzato, ma serve comunque una canna in buono stato, a tenuta e dimensionata secondo il costruttore
+- Il costruttore indica nel manuale la depressione minima richiesta alla base della canna (misurata in pascal): un tecnico la verifica con un manometro
 
-# Le regole di base
-- Le dimensioni del camino devono essere adatte al locale: un camino troppo grande per una stanza piccola consuma troppa aria
-- Il camino consuma molta aria: servono centinaia di metri cubi l'ora per un camino aperto normale. Se non entra aria dall'esterno, la prende dalla stanza e dalle fessure, creando depressione e fumo di ritorno
-- Serve una presa d'aria esterna dedicata, protetta da griglia e possibilmente regolabile con serranda, anche per rispettare le norme sull'installazione (UNI 10683). La presa può arrivare direttamente al focolare tramite un condotto, passando anche sotto il pavimento
-- La canna fumaria deve essere dimensionata in base all'altezza e alle caratteristiche del camino
-- La bocca del camino deve essere più larga che alta. Se è più alta che larga, difficilmente si avrà un buon tiraggio
-- Nello stesso locale non vanno tenuti due camini accesi, né un camino insieme a un'aspirazione forte (come una cappa di cucina potente): quello con più tiraggio può invertire la corrente dell'altro
-- Accendi il fuoco preferibilmente a ridosso del fondo del camino e non in mezzo al focolare
+# L'aria di combustione
+- Bruciare richiede molta aria: la legna ne consuma diversi metri cubi per ogni chilo. Se non arriva aria dall'esterno, l'apparecchio la prende dalla stanza, creando depressione e fumo di ritorno
+- Presa d'aria esterna dedicata: un condotto con griglia, che porta aria direttamente all'apparecchio (spesso dal basso o da dietro) oppure nella stanza. È richiesta dalle norme di installazione
+- Apparecchi stagni (a circuito stagno): prendono tutta l'aria dall'esterno tramite un condotto e non la sottraggono alla stanza. Sono la scelta giusta per case molto isolate, a basso consumo o con ventilazione meccanica
+- Le case moderne con infissi molto ermetici hanno poca aria che entra naturalmente: la presa d'aria esterna è ancora più importante
+- Attenzione a cappe da cucina potenti, ventilazione meccanica controllata, asciugatrici con scarico, o un secondo apparecchio acceso nella stessa stanza: possono creare depressione e inversione dei fumi. Chiedi all'installatore come coordinarli
 
-# La serranda di regolazione
-- Una valvola tra canna e cappa consente di regolare il tiraggio con una maniglia
-- Non va tenuta del tutto aperta nella fase di accensione: regolando, si crea una sorta di risucchio che stimola il tiraggio
-- Si regola a seconda della fase del fuoco; mai chiuderla del tutto con il fuoco acceso (rischio di fumi nella stanza e di monossido di carbonio)
+# Come accendere e regolare
+- Accendi preferibilmente dall'alto: ceppi grossi in basso, legna più piccola sopra e accendino in cima. Così i fumi si scaldano subito, salgono meglio e fumano meno
+- Usa legna ben stagionata (asciutta da almeno uno o due anni, bassa umidità): la legna umida fa fumo, sporca vetro e canna e rende poco
+- Nelle fasi di accensione tieni l'aria aperta; a regime regola l'aria secondo le istruzioni del costruttore, senza soffocare il fuoco
+- Non chiudere mai del tutto la valvola o l'aria con fiamma viva: rischio di monossido di carbonio
+- Non sovraccaricare l'apparecchio e non farlo funzionare per ore al minimo con legna grossa: brucia male e sporca la canna
+- Pellet: usa pellet di qualità certificata e fai la manutenzione ordinaria (pulizia del braciere, cassetto cenere) secondo il manuale
 
-# Come capire se manca aria
-- Accendi un bastoncino d'incenso o un fiammifero vicino alla bocca del camino, con la porta e le finestre chiuse: se il fumo non sale nella cappa ma entra nella stanza, probabilmente manca aria
-- Socchiudi una finestra: se il fumo comincia a salire bene, il problema è l'aria insufficiente, che si risolve con una presa d'aria esterna
-- La presa d'aria si apre solo quando il camino è acceso, per non far entrare freddo d'inverno
-- Evita di usare una sigaretta accesa vicino a un camino: è un rischio inutile
+# Se il tiraggio non funziona
+- Fumo in casa all'accensione: prova ad aprire una finestra o la presa d'aria esterna, e a pre-riscaldare la canna con un po' di carta
+- Fumo che rientra a fuoco avviato: canna fredda, troppo larga, ostruita, o comignolo influenzato dal vento o da alberi vicini
+- Vetro che si annerisce: legna umida, poca aria, canna fredda o apparecchio sovradimensionato
+- Stufa a pellet che si spegne o va in errore: controlla pulizia, pellet e canna; un tecnico verifica depressione e tenuta
+- Altre cause: tubo di raccordo con troppe curve, tratti orizzontali lunghi, perdite di tenuta, pulizie mancate
+- I rimedi artigianali (teli, lamiere improvvisate, tubi aggiunti sul comignolo) sono sconsigliati: chiama l'installatore
 
-# Problemi di tiraggio: possibili cause
-- Aria insufficiente nella stanza o presa d'aria ostruita
-- Canna con sezione sbagliata, troppo corta o troppo larga, con curve o strozzature
-- Comignolo troppo basso, ostruito o influenzato da vento, alberi, edifici vicini
-- Canna fredda o poco isolata (i fumi si raffreddano e rientrano)
-- Focolare con proporzioni errate (troppo alto, poco profondo)
-- Legna umida
-
-# Rimedi (da valutare con un tecnico)
-- Riscaldare la canna prima di accendere, con un po' di carta o piccola legna, per innescare il tiraggio
-- Abbassare la bocca del camino con una lastra di materiale incombustibile (per esempio lamiera metallica), in modo da avere una bocca più larga che alta. Non usare teli, tessuti o altri materiali infiammabili: prendono fuoco
-- Aumentare la profondità del focolare, avvicinando i piedritti verso l'esterno
-- Una piastra metallica sul fondo, distanziata dal muro, che riscaldandosi aiuta a far salire i fumi: va progettata e installata da un tecnico con materiali adatti
-- Una piastra o una parete inclinata di fondo, in materiale refrattario, per far scaldare più velocemente i fumi nella fase iniziale
-- Una presa d'aria esterna regolabile
-- Un comignolo antivento o un elettroaspiratore, se il tecnico lo ritiene adatto
-
-> Se esce fumo in casa spegni il fuoco, arieggia subito il locale e non riaccendere finché non è stato controllato da un tecnico: il fumo contiene monossido di carbonio, un gas pericoloso e inodore.` },
-{ id: "mu-g13", settore: "muratura", titolo: "Rendimento, camini prefabbricati e accessori",
-  testo: `Un camino aperto tradizionale è bello da guardare ma rende poco: gran parte del calore esce dalla canna. Chi vuole anche riscaldare può scegliere soluzioni più efficienti.
+> Se esce fumo in casa spegni l'apparecchio, arieggia subito il locale e non riaccendere finché non è stato controllato da un tecnico: il fumo contiene monossido di carbonio, un gas pericoloso e inodore. Tieni in casa un rilevatore.` },
+{ id: "mu-g13", settore: "muratura", titolo: "Calore, rendimento e scelta dell'apparecchio",
+  testo: `Scegliere bene un apparecchio a legna o pellet significa scaldare davvero, consumare poco e rispettare l'aria.
 
 # Come si scambia il calore
 - Conduzione: il calore passa tra corpi a contatto, come attraverso un muro
-- Convezione: il calore viene trasportato da un fluido (aria o acqua) che si muove, come in un radiatore. L'aria calda sale verso il soffitto, per cui in alto fa più caldo che in basso
-- Irraggiamento: il calore si trasmette senza contatto, come quello del sole, e scalda le superfici e le persone che lo ricevono. È tipico del camino aperto e della stufa in muratura
-- Di solito i tre modi agiscono insieme. Il radiatore andrebbe messo sotto una finestra, dove contrasta il freddo
+- Convezione: il calore viene portato da un fluido in movimento (aria o acqua). L'aria calda sale verso il soffitto, quindi in alto fa più caldo che in basso
+- Irraggiamento: il calore si trasmette senza contatto e scalda le superfici e le persone; è tipico di vetro, ceramica e stufe a massa
+- In genere i tre modi agiscono insieme: le stufe a convezione scaldano velocemente l'aria, le stufe a irraggiamento danno un calore più uniforme e duraturo
 
-# Per migliorare la resa di un camino
-- Svasare i fianchi del focolare e inclinare la parete di fondo per riflettere meglio il calore
-- Rivestire le pareti interne con materiali refrattari chiari che si scaldano e rimandano il calore
-- Inclinare il piano di fondo in refrattario
-- Inserire componenti prefabbricati in ghisa o in altri materiali nel focolare
-- Montare un recuperatore o scambiatore di calore con tubi o condotti, che portano aria calda nelle stanze
-- Un focolare chiuso con sportello in vetro ceramico (resistente alle alte temperature) migliora molto il rendimento e il tiraggio
+# Come scegliere la potenza
+- La potenza (in kW) va scelta in base al volume da scaldare e all'isolamento della casa. Il progettista la calcola; chiedi un calcolo del fabbisogno prima di comprare
+- Un apparecchio troppo potente non scalda meglio: lavora al minimo, brucia male, sporca vetro e canna e surriscalda il locale
+- Case moderne e ben isolate richiedono potenze molto basse: spesso bastano pochi kW. Per case vecchie e poco isolate si valuta prima di migliorare l'isolamento
 
-# Camini prefabbricati
-- Oggi molti camini si comprano già pronti: camera di combustione, cappa e canna in moduli di refrattari, ghisa, acciaio o conglomerati
-- Possono avere chiusura con vetro ceramico, scambiatore di calore, bocchette orientabili, registro fumi automatico, presa d'aria esterna regolabile, sonde per la temperatura
-- Scegli apparecchi con marcatura CE e certificati secondo la norma di prodotto, con dichiarazione di prestazione; chiedi la classe ambientale
-- Il camino centrale e quello ad angolo sono varianti: possono dividere uno spazio in due zone o stare in spazi piccoli
-- Nella scelta dei materiali contano estetica e resistenza al calore, ma anche la facilità di pulizia e manutenzione
-
-# Gli accessori
-- Alari e portaceppi: sostengono la legna sul piano del focolare
-- Griglia: tiene la legna sollevata e fa passare l'aria
-- Molle, paletta e scopetta: per sistemare la legna e raccogliere le ceneri
-- Secchiello metallico con coperchio per togliere la cenere: mettila solo quando è completamente spenta e fredda (le braci possono restare accese per giorni)
-- Mantice: per ravvivare il fuoco
-- Guanti da lavoro resistenti al calore
-- Pannello o schermo parafuoco: protegge da scintille e braci; con bambini o animali è indispensabile
+# Rendimento e ambiente
+- Gli apparecchi moderni hanno rendimenti molto più alti dei camini aperti ed emissioni più basse, soprattutto se hanno combustione ottimizzata con aria primaria e secondaria
+- Le regole europee di progettazione ecocompatibile, in vigore per i nuovi apparecchi, fissano limiti di emissioni e rendimento minimo
+- La classe ambientale a stelle (da 1 a 5) indica la qualità delle emissioni; conta per le regole su uso, divieti e incentivi
+- Per incentivi e detrazioni (che cambiano nel tempo) informati presso un tecnico e l'ufficio tecnico del proprio Comune
 
 # Combustibile
-- Usa solo legna ben stagionata (asciutta da almeno uno o due anni): la legna umida fa più fumo, sporca la canna e rende poco
-- Non bruciare rifiuti, legno verniciato o trattato, plastica
+- Legna: dura, ben stagionata, tagliata e accatastata al riparo e all'aria per almeno uno o due anni. Il contenuto d'acqua deve essere basso
+- Pellet: scegli prodotti certificati, conservali all'asciutto
+- Non bruciare mai rifiuti, plastica, legno verniciato, truciolato o trattato: producono sostanze tossiche e rovinano la canna
+
+# Accessori utili
+- Guanti da lavoro resistenti al calore
+- Secchiello metallico con coperchio per la cenere: mettila solo quando è completamente fredda (le braci possono restare accese per giorni)
+- Paletta, scopetta e attizzatoio
+- Parafuoco o protezione del pavimento davanti all'apparecchio
+- Rilevatore di monossido di carbonio e di fumo
+- Spazzola e attrezzi per la pulizia ordinaria, se previsti dal costruttore
+
+# Manutenzione
+- Pulizia ordinaria della camera e del vetro, secondo il manuale
+- Controllo e pulizia annuale della canna e dell'apparecchio da parte di un tecnico abilitato, con registrazione sul libretto dell'impianto, se previsto
+- Sostituisci le guarnizioni dello sportello quando si seccano o si rompono
 
 > Gli apparecchi vanno installati da personale abilitato, che rilascia la dichiarazione di conformità. Per le regole locali rivolgiti all'ufficio tecnico del proprio Comune.` },
-{ id: "mu-g14", settore: "muratura", titolo: "La stufa in muratura (Kachelofen)",
-  testo: `La stufa in muratura, detta anche Kachelofen o stufa a massa, è una grande stufa che accumula il calore nella massa refrattaria e lo cede lentamente alla stanza, soprattutto per irraggiamento. È diffusa nei Paesi di lingua tedesca e in alcune zone del Nord Italia.
+{ id: "mu-g14", settore: "muratura", titolo: "La stufa a massa e in maiolica",
+  testo: `La stufa a massa, detta anche stufa ad accumulo, Kachelofen o stufa in maiolica, accumula il calore in una grande massa refrattaria e lo cede lentamente alla stanza, soprattutto per irraggiamento. È diffusa nei Paesi di lingua tedesca e in alcune zone del Nord Italia, e oggi è tornata di moda anche come stufa a basse emissioni.
 
 # Come funziona
-- Il fuoco brucia in una camera di combustione e i fumi percorrono dei "giri di fumo", cioè canali dentro la massa, che cedono calore al materiale prima di uscire dalla canna
-- La massa refrattaria accumula il calore e lo restituisce piano per ore, con una temperatura superficiale moderata e un calore uniforme
-- Il rivestimento può essere intonacato a calce, oppure con piastrelle di maiolica, che hanno anche la funzione di condurre il calore dal refrattario all'ambiente
-- Attorno si trova spesso una panca di legno, a volte con un piano sopra usato come giaciglio
-- Gran parte dell'energia viene ceduta per irraggiamento: la sensazione è di calore piacevole con aria meno secca e meno polvere mossa dai moti d'aria
+- Una camera di combustione, di solito con vetro, brucia una carica di legna in poco tempo e con alte temperature: la combustione è molto pulita
+- I fumi percorrono canali interni (i "giri di fumo") che cedono calore alla massa
+- La massa accumula il calore e lo restituisce lentamente nell'arco di molte ore
+- Il rivestimento può essere intonacato a calce o in piastrelle di maiolica o ceramica, che hanno anche la funzione di condurre il calore dal refrattario all'ambiente
 
 # Vantaggi
-- Grande inerzia termica: si carica con la legna solo poche volte al giorno
-- Calore costante e uniforme, spesso con basso consumo di legna
-- Manutenzione ordinaria ridotta, con canna fumaria efficiente e pulizia periodica della camera di combustione
-- Può essere l'unica fonte di calore, o integrata con un altro impianto, se progettata per l'ambiente da riscaldare
-- Si presta ad essere abbinata a pannelli solari e a una serra addossata sul lato sud
+- Si carica poche volte al giorno
+- Calore uniforme e costante, con temperatura superficiale moderata
+- Combustione pulita se ben progettata
+- Può essere l'unica fonte di calore in una casa ben isolata
+- Si abbina bene a pannelli solari e a spazi con serra
 
 # Limiti e attenzioni
-- Si costruisce sul posto e serve un progetto: la stufa va dimensionata per l'ambiente, con percorsi del fumo e canna fumaria adeguata
-- È pesante: serve un solaio o un basamento che regga il carico, da verificare con un tecnico
-- Parte lentamente: per scaldare serve tempo e conviene usarla in modo continuativo, accendendo con regolarità
-- Le versioni "ad aria calda" hanno una caldaia in ghisa e un rivestimento con intercapedine in cui l'aria si riscalda, per scaldare più rapidamente
-- Costo e tempi di costruzione elevati rispetto a una stufa prefabbricata
+- Si progetta e si costruisce per l'ambiente da riscaldare: serve un progettista o un fumista
+- È pesante: il solaio o il basamento deve reggere il carico (un tecnico lo verifica)
+- Si scalda lentamente: serve tempo per partire e conviene accenderla con regolarità
+- Costa più di una normale stufa prefabbricata, ma i costi di manutenzione sono bassi
+- Esistono anche versioni prefabbricate ad accumulo, con certificazione di prodotto: sono una buona soluzione se non vuoi costruire
 
 # Dove metterla
-- Preferibilmente al centro della casa, così che il calore irraggi dalle facce verso tutti i locali (tra cucina e soggiorno)
-- Si può prevedere un piccolo schienale in legno distanziato per evitare scottature
+- Preferibilmente verso il centro della casa, così il calore irraggia verso più locali
+- Con distanza dai materiali combustibili e protezione per evitare scottature
 
 # Chi la costruisce
-- Tradizionalmente da mastri fumisti, cioè artigiani specializzati; oggi si trovano anche kit con blocchi refrattari prefabbricati
-- È un impianto a combustibile solido: servono progetto, installazione a regola d'arte, canna fumaria adeguata, dichiarazione di conformità e, secondo i casi, una pratica edilizia
-- La combustione deve rispettare le regole ambientali su emissioni e uso della legna: vedi la guida sulla normativa e rivolgiti all'ufficio tecnico del proprio Comune
+- Un fumista o un installatore abilitato, che rilascia la dichiarazione di conformità
+- Serve una canna fumaria adeguata e indipendente
+- Verifica sempre le regole ambientali e urbanistiche: rivolgiti all'ufficio tecnico del proprio Comune
 
-> La stufa in muratura non è un lavoro da improvvisare: rivolgiti a un fumista o a un installatore abilitato.` }
+> La stufa a massa non è un lavoro da improvvisare: rivolgiti a un fumista o a un installatore abilitato.` }
 ];
