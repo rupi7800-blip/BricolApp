@@ -59,14 +59,7 @@ a.job h3{font-size:17px;margin-bottom:6px}
 .back{display:inline-block;margin-bottom:8px;text-decoration:none;font-weight:600;font-size:14px}
 .job-d h2{font-size:24px;margin:2px 0 10px}
 .job-d h3{font-size:17px;margin:20px 0 8px}
-.steps{list-style:none;padding:0;margin:0;counter-reset:st}
-.steps li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;counter-increment:st}
-.steps .t{flex:1;min-width:0;padding-top:2px}
-.steps .t:before{content:"Passo " counter(st);display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--terra);margin-bottom:2px}
-.fig{flex:none;width:68px;height:68px;border-radius:12px;background:var(--sage-l);display:flex;align-items:center;justify-content:center}
-.fig svg{width:52px;height:52px;fill:none;stroke:var(--forest);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.fig svg .a{stroke:var(--terra)} .fig svg .f{fill:#fffcf6}
-@media(max-width:420px){.fig{width:56px;height:56px}.fig svg{width:42px;height:42px}}
+.job-d ol{padding-left:22px;margin:0} .job-d li{margin:0 0 8px}
 .note{background:var(--ochre-l);border:1px solid #e6d6a8;border-radius:12px;padding:10px 13px;margin-top:14px}
 .items{list-style:none;padding:0;margin:0}
 .items li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
@@ -102,7 +95,6 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
 <main class="wrap" id="app"></main>
 <a class="fab" href="#/nuovo" id="fab">＋ Nuova scheda</a>
 <script src="data/lavori.js"></script>
-<script src="data/figure.js"></script>
 <script>
 (function(){
 "use strict";
@@ -199,11 +191,7 @@ function vistaLavoro(id){
   var s=settore(l.settore)||{nome:"Settori"};
   var h='<div class="job-d"><a class="back" href="#/settore/'+esc(l.settore)+'">← '+esc(s.nome)+'</a><h2>'+esc(l.titolo)+'</h2><div class="chips">'+chipsLavoro(l)+'</div>';
   h+='<h3>Attrezzatura</h3>'+listaChecks("att",l.attrezzi)+'<h3>Materiale</h3>'+listaChecks("mat",l.materiali);
-  h+='<h3>Come si fa</h3><ol class="steps">'+(l.passi||[]).map(function(p,i){
-    var k=(BRICOL_STEPFIG[l.id]||[])[i],m=/^\[([a-zà-ù]+)\]\s*/i.exec(p);
-    if(m){k=m[1].toLowerCase();p=p.slice(m[0].length)}
-    var fig=k&&BRICOL_FIG[k]?'<div class="fig" aria-hidden="true"><svg viewBox="0 0 64 64">'+BRICOL_FIG[k]+'</svg></div>':"";
-    return'<li>'+fig+'<div class="t">'+esc(p)+'</div></li>'}).join("")+'</ol>';
+  h+='<h3>Come si fa</h3><ol>'+(l.passi||[]).map(function(p){return'<li>'+esc(p)+'</li>'}).join("")+'</ol>';
   if(l.note)h+='<div class="note">⚠️ '+esc(l.note)+'</div>';
   h+='<div class="actions"><button class="btn" onclick="window.print()">🖨 Stampa</button>';
   if(isMine(l))h+='<a class="btn" style="text-decoration:none" href="#/nuovo?m='+esc(l.id)+'">✎ Modifica</a><button class="btn d" id="dellav">Elimina</button>';
@@ -244,7 +232,7 @@ function vistaForm(query){
   h+='<label class="f">Tempo</label><input type="text" name="tempo" required value="'+esc(l.tempo)+'" placeholder="es. 1 ora">';
   h+='<label class="f">Attrezzatura <span class="hint">(uno per riga)</span></label><textarea name="attrezzi">'+esc((l.attrezzi||[]).join("\n"))+'</textarea>';
   h+='<label class="f">Materiale <span class="hint">(uno per riga)</span></label><textarea name="materiali">'+esc((l.materiali||[]).join("\n"))+'</textarea>';
-  h+='<label class="f">Passaggi <span class="hint">(uno per riga). Per aggiungere una figura scrivi il nome tra parentesi all\'inizio: es. [chiave] Svita il dado.<br>Figure: '+Object.keys(BRICOL_FIG).join(", ")+'</span></label><textarea name="passi" style="min-height:140px">'+esc((l.passi||[]).join("\n"))+'</textarea>';
+  h+='<label class="f">Passaggi <span class="hint">(uno per riga)</span></label><textarea name="passi" style="min-height:140px">'+esc((l.passi||[]).join("\n"))+'</textarea>';
   h+='<label class="f">Avvertenze / consigli <span class="hint">(facoltativo)</span></label><textarea name="note" style="min-height:70px">'+esc(l.note||"")+'</textarea>';
   h+='<div class="actions"><button class="btn p" type="submit">Salva scheda</button></div></form>';
   app.innerHTML=h;
