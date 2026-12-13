@@ -305,4 +305,91 @@ Le proporzioni dei vari impasti sono nelle preparazioni (sezione «Preparazioni�
 - Per il resto, affidati a un progettista e a un'impresa di fiducia.
 
 > Per la parte strutturale e per i valori di legge su isolamento termico serve sempre un tecnico: ogni costruzione è un caso a sé.` }
+,
+{ id: "mu-g8", settore: "muratura", titolo: "Materiali isolanti: come scegliere",
+  testo: `Un buon isolamento rallenta gli scambi di calore tra dentro e fuori: d'inverno tiene il caldo, d'estate impedisce che il calore entri. Oltre a questo, conviene guardare traspirabilità, sicurezza, impatto ambientale e salubrità del materiale.
+
+# Cosa si chiede a un isolante
+- Bassa conducibilità termica (più è bassa, meglio isola): è il valore lambda dichiarato dal produttore
+- Densità e capacità di accumulare calore: i materiali più pesanti rallentano meglio il caldo estivo
+- Permeabilità al vapore, per non trattenere l'umidità nella parete
+- Isolamento acustico
+- Comportamento al fuoco: va dichiarato dal produttore con la classe di reazione al fuoco
+- Assenza di sostanze nocive, durata nel tempo, riciclabilità
+
+# Materiali di origine sintetica o minerale
+- Amianto (fibre e pannelli in cemento-amianto): vietato in Italia dal 1992. Se ne sospetti la presenza in un edificio vecchio, non toccarlo né forarlo: rivolgiti a un'impresa abilitata e alla propria azienda sanitaria
+- Lana di vetro e lana di roccia: oggi non sono classificate come cancerogene se rispettano i criteri europei sulle fibre (le prove sulla biopersistenza), ma le fibre irritano pelle, occhi e vie respiratorie durante la posa. Usa guanti, occhiali, mascherina FFP2 e indumenti coprenti
+- Polistirolo espanso ed estruso: isolano bene e costano poco ma non sono traspiranti e, se esposti al fuoco, bruciano emettendo fumi. Servono soluzioni che li proteggano dal fuoco
+- Schiume ureiche: oggi poco usate, rilasciano formaldeide; evitale
+- I materiali poco traspiranti, insieme a serramenti molto sigillati, possono trattenere l'umidità e favorire muffe se l'ambiente non viene ventilato
+
+# Isolanti naturali
+- Sughero: buon isolamento termico e acustico, traspirante, durevole
+- Fibra di legno (pannelli): buon isolamento invernale ed estivo, traspirante, usata per pareti, tetti e pavimenti. È un materiale combustibile: non è una barriera al fuoco
+- Fibra di cocco, canapa, lino, juta: pannelli o feltri flessibili
+- Cellulosa: fiocchi insufflati o pannelli, tratta con sali di boro contro fuoco e muffe
+- Lana di pecora: ottima per tetti, pareti e solai; trattata contro le tarme
+- Argilla e mattoni in terra cruda: massa termica e fonoassorbenza
+
+# Attenzione al sughero
+- Il sughero in commercio può essere ottenuto in modi diversi
+- Quello scuro legato con catrame, bitume o pece è poco stabile e va evitato
+- Gli agglomerati espansi scuri si ottengono per cottura in forno: scegli prodotti che dichiarano di essere senza collanti
+- Alcuni agglomerati chiari sono legati con resine sintetiche, che possono rilasciare composti volatili
+- Cerca la scritta "sughero espanso naturale senza collanti" e chiedi la scheda tecnica
+
+# Come si isola una parete esistente
+- Cappotto: pannelli incollati e tassellati all'esterno, poi rasati e intonacati; è la soluzione più efficace perché riduce anche i ponti termici
+- Isolamento interno: pannelli applicati alla parete o contro-parete di cartongesso o fibra di legno con isolante; riduce un po' lo spazio e va progettato bene per evitare condense
+- Intercapedine: negli edifici con doppia parete si insuffla il materiale isolante nel vuoto
+
+# Altri accorgimenti
+- Le murature di laterizio ben dimensionate o porizzato spesso riducono la necessità di altri isolanti
+- Le strutture isolate vanno progettate come un insieme: spessore, ponti termici, vapore e ventilazione
+- Il valore di legge sulla trasmittanza e gli incentivi cambiano nel tempo: chiedi a un tecnico e all'ufficio tecnico del proprio Comune
+
+> Per lavori su facciate, tetti e murature di ogni genere rivolgiti a un tecnico: il risultato dipende dall'insieme dei materiali, non solo dall'isolante.` },
+{ id: "mu-g9", settore: "muratura", titolo: "Tetto e solai: il pacchetto di copertura",
+  testo: `Il tetto protegge dalla pioggia, dalla neve e dal vento, ma deve anche far respirare la casa e tenerla fresca d'estate. Un tetto ben fatto è un pacchetto di strati: struttura portante, tavolato, isolante, camera di ventilazione, manto di copertura.
+
+# Sicurezza prima di tutto
+- Lavorare sui tetti è pericoloso: cadere dall'alto è una delle cause più frequenti di infortuni gravi
+- Servono ponteggi, parapetti o sistemi anticaduta a norma (le cosiddette linee vita) secondo le regole sulla sicurezza dei cantieri
+- Il rifacimento o la riparazione di un tetto spetta a un'impresa e a un tecnico abilitato. Le regole regionali sulle linee vita cambiano
+- Ogni opera sulla copertura richiede una pratica edilizia: rivolgiti all'ufficio tecnico del proprio Comune
+
+# Gli strati di un tetto in legno
+- Travi portanti, di legno massiccio anche solo sgrossato o squadrato, appoggiate sulla muratura perimetrale
+- Tavolato di legno (2-3 cm circa) oppure pannelli in fibra di legno o elementi in cotto, che restano a vista dalla parte interna
+- Barriera o guaina traspirante: una membrana che lascia uscire il vapore e non fa passare l'acqua
+- Isolante: pannelli in fibra di legno, sughero (in lastre o in trucioli), lana di roccia, cellulosa o lana
+- Listoni di legno di altezza variabile (anche 10-12 cm) per fissare lo strato isolante
+- Un secondo assito e una guaina impermeabile e traspirante
+- Listelli per creare una camera di ventilazione sotto le tegole
+- Manto di copertura: coppi o tegole in argilla, oppure lastre di pietra o altri materiali locali
+
+# La ventilazione del tetto
+- Una camera d'aria sotto il manto fa circolare l'aria dalla gronda al colmo
+- D'estate porta via il calore accumulato e riduce la temperatura nel sottotetto
+- D'inverno mantiene asciutto l'isolante e impedisce la condensa
+- Il colmo deve restare aperto per far uscire l'aria: non allettarlo su malta lungo tutta la linea. Se usi la malta, mettila solo ai bordi esterni, dove il colmo appoggia sulle tegole, e mai al centro. Meglio usare elementi di colmo ventilati
+- Una malta continua sotto il colmo può bloccare l'aria e portare l'acqua assorbita dal colmo fin dentro la casa
+
+# Gronde e pluviali
+- Servono canali di gronda e pluviali di rame o lamiera zincata o preverniciata: non vanno murati sotto la malta
+- Allontana i pozzetti di raccolta dell'acqua piovana dalle fondazioni, per ridurre i rischi di umidità
+
+# Isolamento e vapore
+- Gli isolanti traspiranti lasciano uscire il vapore che sale dalla casa; una barriera al vapore ben posizionata evita invece che questo si fermi e condensi
+- Cosa serve davvero dipende dalla stratigrafia, dalla zona climatica e dall'uso del sottotetto: il tecnico verifica il rischio di condensa
+- Se il sottotetto è abitato, l'isolamento è essenziale. Se serve solo da ripostiglio, basta spesso isolare il solaio sotto
+- Il vecchio tetto in paglia, in argilla o in legno non è del tutto scomparso: era durevole e isolante, ma oggi richiede tecniche e controlli antincendio molto particolari
+
+# Solai in legno
+- Travi e tavole di legno possono restare a vista per un effetto rustico
+- Il legno deve essere sano e trattato contro tarli e funghi
+- Per la portata, il dimensionamento e l'eventuale rinforzo di un solaio serve un tecnico abilitato: non caricare mai un solaio vecchio oltre il dovuto
+
+> Il tetto è una delle parti più importanti e pericolose della casa: per progettare, sostituire o riparare la copertura rivolgiti a un tecnico e a un'impresa qualificata.` }
 ];
