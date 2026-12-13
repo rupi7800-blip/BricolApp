@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BricolApp — lavori fai da te</title>
+<meta name="theme-color" content="#2F4A37">
+<meta name="description" content="BricolApp: schede di bricolage con difficoltà, tempi, attrezzatura e materiali. Con i tuoi attrezzi e le tue schede.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --paper:#F3EEE3; --card:#FFFCF6; --ink:#27302A; --muted:#687064; --line:#E3DBCB; --soft:#F8F4EC;
+  --forest:#2F4A37; --forest-2:#3D5E46; --sage:#6B8A63; --sage-l:#E4ECDD;
+  --terra:#A65F3C; --terra-l:#F4E4D8; --ochre:#B48A36; --ochre-l:#F4EAD2; --red:#A33B2E;
+  --r:16px; --shadow:0 1px 2px rgba(39,48,42,.05),0 4px 14px rgba(39,48,42,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;line-height:1.18;margin:0;letter-spacing:-.01em}
+a{color:var(--forest)}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 110px}
+header{position:sticky;top:0;z-index:30;background:rgba(243,238,227,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:none}
+.logo b{font-family:Georgia,serif;font-size:21px;color:var(--forest)}
+.hsearch{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.hsearch input{width:100%;border:0;background:none;outline:none;padding:9px 0;font-size:14.5px}
+nav{max-width:860px;margin:0 auto;display:flex;gap:6px;padding:4px 16px 10px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+nav a.on{background:var(--forest);border-color:var(--forest);color:#fff}
+h1{font-size:28px;margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px}
+a.sec{text-decoration:none;color:inherit;display:block}
+a.sec .ic{font-size:30px}
+a.sec h3{font-size:19px;margin:6px 0 2px}
+a.sec small{color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+a.job{text-decoration:none;color:inherit;display:block}
+a.job h3{font-size:17px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.d1{background:var(--sage-l);color:var(--forest);border-color:#cfdcc6}
+.d2{background:var(--ochre-l);color:#7a5a15;border-color:#e6d6a8}
+.d3{background:var(--terra-l);color:#7c3f20;border-color:#e6c8b4}
+.ok{background:var(--sage-l);color:var(--forest)} .no{background:var(--terra-l);color:#7c3f20}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button,.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.filters button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.btn.p{background:var(--forest);color:#fff;border-color:var(--forest)}
+.btn.d{color:var(--red);border-color:#e3b9b3}
+.back{display:inline-block;margin-bottom:8px;text-decoration:none;font-weight:600;font-size:14px}
+.job-d h2{font-size:24px;margin:2px 0 10px}
+.job-d h3{font-size:17px;margin:20px 0 8px}
+.job-d ol{padding-left:22px;margin:0} .job-d li{margin:0 0 8px}
+.note{background:var(--ochre-l);border:1px solid #e6d6a8;border-radius:12px;padding:10px 13px;margin-top:14px}
+.items{list-style:none;padding:0;margin:0}
+.items li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.items li:last-child{border:0}
+.items label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
+.items input[type=checkbox]{width:22px;height:22px;accent-color:var(--forest);flex:none}
+.items .x{border:0;background:none;color:var(--red);font-size:18px;padding:2px 8px}
+.items .gone{text-decoration:line-through;color:var(--muted)}
+.addrow{display:flex;gap:8px;margin:0 0 14px}
+.addrow input{flex:1;min-width:0}
+input[type=text],textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+label.f{display:block;font-weight:600;font-size:13.5px;margin:14px 0 5px}
+.hint{color:var(--muted);font-size:12.5px;font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fonti a{margin-right:10px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 20px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--sage)}
+@media(max-width:560px){.logo span{display:none}h1{font-size:24px}}
+@media print{header,nav,.fab,.actions,.back{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="#/"><span style="font-size:24px">🛠️</span><b>BricolApp</b></a>
+    <div class="hsearch"><input id="q" type="search" placeholder="Cerca un lavoro…" aria-label="Cerca un lavoro"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main class="wrap" id="app"></main>
+<a class="fab" href="#/nuovo" id="fab">＋ Nuova scheda</a>
+<script src="data/lavori.js"></script>
+<script>
+(function(){
+"use strict";
+var KEY="bricolapp_v1";
+var $=function(s){return document.querySelector(s)};
+var app=$("#app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s).trim().toLowerCase()}
+function uid(p){return p+"-u"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+var DIFF={1:"Facile",2:"Media",3:"Impegnativa"};
+
+/* ---------- dati ---------- */
+var S=load();
+function load(){
+  var s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  return{settori:s.settori||[],lavori:s.lavori||[],att:s.att||{},mat:s.mat||{},extraAtt:s.extraAtt||[],extraMat:s.extraMat||[],nascosti:s.nascosti||[]};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Non riesco a salvare: memoria del dispositivo piena o bloccata.")}}
+function settori(){return BRICOL_SETTORI.concat(S.settori)}
+function lavori(){return BRICOL_LAVORI.concat(S.lavori)}
+function settore(id){return settori().filter(function(x){return x.id===id})[0]}
+function lavoro(id){return lavori().filter(function(x){return x.id===id})[0]}
+function isMine(x){return /-u/.test(x.id)}
+function uniq(a){var seen={},o=[];a.forEach(function(x){var k=norm(x);if(k&&!seen[k]){seen[k]=1;o.push(x.trim())}});return o}
+function elenco(tipo){ /* tipo: att | mat → nomi unici */
+  var campo=tipo==="att"?"attrezzi":"materiali",extra=tipo==="att"?S.extraAtt:S.extraMat,a=[];
+  lavori().forEach(function(l){a=a.concat(l[campo]||[])});
+  return uniq(a.concat(extra)).sort(function(x,y){return x.localeCompare(y,"it")});
+}
+function ho(tipo,nome){return !!S[tipo][norm(nome)]}
+
+/* ---------- viste ---------- */
+function nav(sel){
+  var v=[["#/","Settori","lavori"],["#/attrezzi","Attrezzatura","att"],["#/materiali","Materiali","mat"],["#/altro","Altro","altro"]];
+  $("#nav").innerHTML=v.map(function(x){return '<a href="'+x[0]+'"'+(sel===x[2]?' class="on"':"")+'>'+x[1]+'</a>'}).join("");
+}
+function chipsLavoro(l){
+  var mancano=(l.attrezzi||[]).filter(function(a){return !ho("att",a)}).length+(l.materiali||[]).filter(function(a){return !ho("mat",a)}).length;
+  var tot=(l.attrezzi||[]).length+(l.materiali||[]).length;
+  return '<span class="chip d'+l.diff+'">'+DIFF[l.diff]+'</span><span class="chip">⏱ '+esc(l.tempo)+'</span>'+
+    (tot?(mancano?'<span class="chip no">Ti mancano '+mancano+'</span>':'<span class="chip ok">Hai tutto ✓</span>'):"");
+}
+function schedaLista(l){
+  return '<a class="card job" href="#/lavoro/'+esc(l.id)+'"><h3>'+esc(l.titolo)+(isMine(l)?' <span class="chip">mia</span>':'')+'</h3><div class="chips">'+chipsLavoro(l)+'</div></a>';
+}
+function vistaSettori(){
+  nav("lavori");
+  var h='<h1>Settori</h1><p class="sub">Scegli un settore e trova la scheda del lavoro.</p><div class="grid">';
+  settori().forEach(function(s){
+    var n=lavori().filter(function(l){return l.settore===s.id}).length;
+    h+='<a class="card sec" href="#/settore/'+esc(s.id)+'"><div class="ic">'+esc(s.icona||"🔧")+'</div><h3>'+esc(s.nome)+'</h3><small>'+n+' '+(n===1?"lavoro":"lavori")+'</small></a>';
+  });
+  h+='</div><div class="actions"><button class="btn" id="addsec">＋ Aggiungi un settore</button></div>';
+  app.innerHTML=h;
+  $("#addsec").onclick=function(){
+    var nome=prompt("Nome del nuovo settore (es. Giardinaggio):");if(!nome||!nome.trim())return;
+    var ic=prompt("Un'emoji per il settore (facoltativa):","🔧")||"🔧";
+    S.settori.push({id:uid("s"),nome:nome.trim(),icona:ic.trim().slice(0,4)});save();vistaSettori();
+  };
+}
+var filtro=0;
+function vistaSettore(id){
+  var s=settore(id);if(!s)return nonTrovato();nav("lavori");
+  var ls=lavori().filter(function(l){return l.settore===id&&(!filtro||l.diff===filtro)});
+  var h='<a class="back" href="#/">← Settori</a><h1>'+esc(s.icona||"")+' '+esc(s.nome)+'</h1>';
+  h+='<div class="filters">'+[[0,"Tutti"],[1,"Facili"],[2,"Medi"],[3,"Impegnativi"]].map(function(f){return '<button data-f="'+f[0]+'"'+(filtro===f[0]?' class="on"':"")+'>'+f[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="list">'+(ls.length?ls.map(schedaLista).join(""):'<div class="empty">Nessuna scheda qui. Se sai fare questo lavoro, aggiungila tu!</div>')+'</div>';
+  h+='<div class="actions"><a class="btn p" href="#/nuovo?s='+esc(id)+'" style="text-decoration:none">＋ Aggiungi un lavoro</a>';
+  if(isMine(s))h+='<button class="btn d" id="delsec">Elimina settore</button>';
+  h+='</div>'+fontiHtml(s);
+  app.innerHTML=h;
+  app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){filtro=+b.dataset.f;vistaSettore(id)}});
+  var d=$("#delsec");if(d)d.onclick=function(){
+    var n=lavori().filter(function(l){return l.settore===id}).length;
+    if(!confirm("Eliminare il settore"+(n?" e le sue "+n+" schede":"")+"?"))return;
+    S.settori=S.settori.filter(function(x){return x.id!==id});S.lavori=S.lavori.filter(function(l){return l.settore!==id});save();location.hash="#/";
+  };
+}
+function fontiHtml(s){
+  if(!s.cerca)return"";
+  var q=encodeURIComponent(s.cerca);
+  return '<h3 style="margin:26px 0 6px;font-size:16px">Per approfondire (database liberi)</h3><div class="fonti">'+
+   '<a href="https://it.wikibooks.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikibooks</a>'+
+   '<a href="https://it.wikipedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikipedia</a>'+
+   '<a href="https://commons.wikimedia.org/w/index.php?search='+q+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
+}
+function listaChecks(tipo,nomi){
+  if(!nomi||!nomi.length)return'<p class="sub">Nessuno</p>';
+  return '<ul class="items">'+nomi.map(function(n){var on=ho(tipo,n);
+    return '<li><label><input type="checkbox" data-t="'+tipo+'" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+'</span></label></li>'}).join("")+'</ul>';
+}
+function vistaLavoro(id){
+  var l=lavoro(id);if(!l)return nonTrovato();nav("lavori");
+  var s=settore(l.settore)||{nome:"Settori"};
+  var h='<div class="job-d"><a class="back" href="#/settore/'+esc(l.settore)+'">← '+esc(s.nome)+'</a><h2>'+esc(l.titolo)+'</h2><div class="chips">'+chipsLavoro(l)+'</div>';
+  h+='<h3>Attrezzatura</h3>'+listaChecks("att",l.attrezzi)+'<h3>Materiale</h3>'+listaChecks("mat",l.materiali);
+  h+='<h3>Come si fa</h3><ol>'+(l.passi||[]).map(function(p){return'<li>'+esc(p)+'</li>'}).join("")+'</ol>';
+  if(l.note)h+='<div class="note">⚠️ '+esc(l.note)+'</div>';
+  h+='<div class="actions"><button class="btn" onclick="window.print()">🖨 Stampa</button>';
+  if(isMine(l))h+='<a class="btn" style="text-decoration:none" href="#/nuovo?m='+esc(l.id)+'">✎ Modifica</a><button class="btn d" id="dellav">Elimina</button>';
+  h+='</div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll("input[data-t]").forEach(function(c){c.onchange=function(){S[c.dataset.t][norm(c.dataset.n)]=c.checked;save();var y=window.scrollY;vistaLavoro(id);window.scrollTo(0,y)}});
+  var d=$("#dellav");if(d)d.onclick=function(){if(confirm("Eliminare questa scheda?")){S.lavori=S.lavori.filter(function(x){return x.id!==id});save();location.hash="#/settore/"+l.settore}};
+}
+function vistaInventario(tipo){
+  var titolo=tipo==="att"?"Attrezzatura in mio possesso":"Materiali in mio possesso";
+  nav(tipo);
+  var nomi=elenco(tipo),extra=tipo==="att"?S.extraAtt:S.extraMat;
+  var tot=nomi.length,mio=nomi.filter(function(n){return ho(tipo,n)}).length;
+  var h='<h1>'+titolo+'</h1><p class="sub">Spunta quello che hai: nelle schede vedrai subito cosa ti manca.</p>';
+  h+='<div class="addrow"><input type="text" id="nuovo" placeholder="Aggiungi '+(tipo==="att"?"un attrezzo":"un materiale")+'…" aria-label="Nome"><button class="btn p" id="add">Aggiungi</button></div>';
+  h+='<div class="prog"><i style="width:'+(tot?Math.round(mio/tot*100):0)+'%"></i></div><small class="sub">Ne hai '+mio+' su '+tot+'</small>';
+  h+='<ul class="items" style="margin-top:8px">'+nomi.map(function(n){
+    var on=ho(tipo,n),mia=extra.some(function(e){return norm(e)===norm(n)});
+    return '<li><label><input type="checkbox" data-n="'+esc(n)+'"'+(on?" checked":"")+'><span>'+esc(n)+'</span></label>'+(mia?'<button class="x" data-del="'+esc(n)+'" aria-label="Elimina '+esc(n)+'">✕</button>':"")+'</li>';
+  }).join("")+'</ul>';
+  app.innerHTML=h;
+  function aggiungi(){var v=$("#nuovo").value.trim();if(!v)return;
+    if(!nomi.some(function(n){return norm(n)===norm(v)}))extra.push(v);S[tipo][norm(v)]=true;save();vistaInventario(tipo)}
+  $("#add").onclick=aggiungi;$("#nuovo").onkeydown=function(e){if(e.key==="Enter")aggiungi()};
+  app.querySelectorAll("input[data-n]").forEach(function(c){c.onchange=function(){S[tipo][norm(c.dataset.n)]=c.checked;save();var y=window.scrollY;vistaInventario(tipo);window.scrollTo(0,y)}});
+  app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var n=b.dataset.del;var arr=tipo==="att"?"extraAtt":"extraMat";S[arr]=S[arr].filter(function(e){return norm(e)!==norm(n)});delete S[tipo][norm(n)];save();vistaInventario(tipo)}});
+}
+function righe(t){return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function vistaForm(query){
+  nav("lavori");$("#fab").style.display="none";
+  var p={};query.split("&").forEach(function(x){var a=x.split("=");if(a[0])p[a[0]]=decodeURIComponent(a[1]||"")});
+  var l=p.m?lavoro(p.m):null;if(l&&!isMine(l))l=null;
+  l=l||{settore:p.s||"varie",titolo:"",diff:1,tempo:"",attrezzi:[],materiali:[],passi:[],note:""};
+  var h='<a class="back" href="javascript:history.back()">← Indietro</a><h1>'+(l.id?"Modifica scheda":"Nuova scheda")+'</h1><p class="sub">Se sai fare un lavoro, scrivilo qui: andrà nel settore scelto.</p>';
+  h+='<form id="f"><label class="f">Titolo</label><input type="text" name="titolo" required value="'+esc(l.titolo)+'" placeholder="es. Sostituire il rubinetto della cucina">';
+  h+='<div class="row"><div><label class="f">Settore</label><select name="settore">'+settori().map(function(s){return'<option value="'+esc(s.id)+'"'+(s.id===l.settore?" selected":"")+'>'+esc(s.nome)+'</option>'}).join("")+'</select></div>';
+  h+='<div><label class="f">Difficoltà</label><select name="diff">'+[1,2,3].map(function(d){return'<option value="'+d+'"'+(d===l.diff?" selected":"")+'>'+DIFF[d]+'</option>'}).join("")+'</select></div></div>';
+  h+='<label class="f">Tempo</label><input type="text" name="tempo" required value="'+esc(l.tempo)+'" placeholder="es. 1 ora">';
+  h+='<label class="f">Attrezzatura <span class="hint">(uno per riga)</span></label><textarea name="attrezzi">'+esc((l.attrezzi||[]).join("\n"))+'</textarea>';
+  h+='<label class="f">Materiale <span class="hint">(uno per riga)</span></label><textarea name="materiali">'+esc((l.materiali||[]).join("\n"))+'</textarea>';
+  h+='<label class="f">Passaggi <span class="hint">(uno per riga)</span></label><textarea name="passi" style="min-height:140px">'+esc((l.passi||[]).join("\n"))+'</textarea>';
+  h+='<label class="f">Avvertenze / consigli <span class="hint">(facoltativo)</span></label><textarea name="note" style="min-height:70px">'+esc(l.note||"")+'</textarea>';
+  h+='<div class="actions"><button class="btn p" type="submit">Salva scheda</button></div></form>';
+  app.innerHTML=h;
+  $("#f").onsubmit=function(e){e.preventDefault();var f=e.target;
+    var o={id:l.id||uid("l"),settore:f.settore.value,titolo:f.titolo.value.trim(),diff:+f.diff.value,tempo:f.tempo.value.trim(),
+      attrezzi:uniq(righe(f.attrezzi.value)),materiali:uniq(righe(f.materiali.value)),passi:righe(f.passi.value),note:f.note.value.trim()};
+    var i=S.lavori.map(function(x){return x.id}).indexOf(o.id);if(i>=0)S.lavori[i]=o;else S.lavori.push(o);
+    save();location.hash="#/lavoro/"+o.id;
+  };
+}
+function vistaAltro(){
+  nav("altro");
+  var mie=S.lavori.length;
+  app.innerHTML='<h1>Altro</h1><p class="sub">Le tue schede, i settori e gli elenchi sono salvati in questo dispositivo.</p>'+
+   '<div class="card"><h3 style="font-size:17px">Copia di sicurezza</h3><p class="sub" style="margin:6px 0 0">Hai '+mie+' schede tue e '+S.settori.length+' settori tuoi. Esporta per salvarli o spostarli su un altro dispositivo.</p>'+
+   '<div class="actions"><button class="btn p" id="exp">⬇ Esporta</button><label class="btn" style="cursor:pointer">⬆ Importa<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>'+
+   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Installa l\'app</h3><p class="sub" style="margin:6px 0 0">Su telefono: menu del browser → «Aggiungi a schermata Home» (o «Installa app»). Dopo la prima apertura funziona anche senza rete.</p><div class="actions"><button class="btn" id="inst" hidden>Installa BricolApp</button></div></div>'+
+   '<div class="card" style="margin-top:12px"><h3 style="font-size:17px">Informazioni</h3><p class="sub" style="margin:6px 0 0">Le schede di base sono scritte in forma originale sulla pratica comune del bricolage, con rimandi a Wikibooks, Wikipedia e Wikimedia Commons per approfondire. Per impianto elettrico, gas e struttura, nel dubbio chiama un professionista.</p></div>';
+  $("#exp").onclick=function(){
+    var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(b);a.download="bricolapp-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  };
+  $("#imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var d=JSON.parse(r.result);
+      if(typeof d!=="object"||!d||(!d.lavori&&!d.settori&&!d.att))throw 0;
+      if(!confirm("Importare i dati? Sostituiscono quelli attuali di questo dispositivo."))return;
+      localStorage.setItem(KEY,JSON.stringify(d));S=load();alert("Fatto.");vistaAltro();
+    }catch(x){alert("File non valido.")}};r.readAsText(f)};
+  if(window._inst){$("#inst").hidden=false;$("#inst").onclick=function(){window._inst.prompt();window._inst=null;$("#inst").hidden=true}}
+}
+function vistaCerca(t){
+  nav("");var q=norm(t);
+  var ls=lavori().filter(function(l){return norm([l.titolo,(l.attrezzi||[]).join(" "),(l.materiali||[]).join(" "),(l.passi||[]).join(" ")].join(" ")).indexOf(q)>=0});
+  app.innerHTML='<h1>Risultati</h1><p class="sub">«'+esc(t)+'» — '+ls.length+' '+(ls.length===1?"scheda":"schede")+'</p><div class="list">'+(ls.length?ls.map(schedaLista).join(""):'<div class="empty">Nessun risultato.</div>')+'</div>';
+}
+function nonTrovato(){nav("");app.innerHTML='<div class="empty">Pagina non trovata. <a href="#/">Torna ai settori</a></div>'}
+
+/* ---------- router ---------- */
+function route(){
+  $("#fab").style.display="";
+  var h=location.hash.replace(/^#/,"")||"/",qs="";
+  if(h.indexOf("?")>=0){qs=h.split("?")[1];h=h.split("?")[0]}
+  var p=h.split("/").filter(Boolean);
+  if(!p.length)vistaSettori();
+  else if(p[0]==="settore")vistaSettore(p[1]);
+  else if(p[0]==="lavoro")vistaLavoro(p[1]);
+  else if(p[0]==="attrezzi")vistaInventario("att");
+  else if(p[0]==="materiali")vistaInventario("mat");
+  else if(p[0]==="nuovo")vistaForm(qs);
+  else if(p[0]==="altro")vistaAltro();
+  else if(p[0]==="cerca")vistaCerca(decodeURIComponent(p[1]||""));
+  else nonTrovato();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+$("#q").addEventListener("keydown",function(e){if(e.key==="Enter"&&this.value.trim()){location.hash="#/cerca/"+encodeURIComponent(this.value.trim());this.blur()}});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window._inst=e});
+if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+route();
+})();
+</script>
+</body>
+</html>
